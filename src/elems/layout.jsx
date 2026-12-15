@@ -34,7 +34,7 @@ export default function Layout() {
   }, []);
 
   /*
-   * Hash links: measured after fonts load as well, because Fraunces and
+   * Hash links: measured after fonts load as well, because Besley and
    * Libre Baskerville have very different metrics from their fallbacks and
    * the target moves under us. The offset clears the fixed header.
    */

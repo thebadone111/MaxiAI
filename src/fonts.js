@@ -3,17 +3,16 @@
  * render-blocking request to a third-party origin that handed every
  * visitor's IP address to Google before they had clicked anything.
  *
- * Only the faces actually used are imported. Fraunces and Epilogue are
+ * Only the faces actually used are imported. Besley and Epilogue are
  * variable (one file covers every weight); Libre Baskerville and DM Mono
  * are static, so each weight is its own file.
  *
- * The two faces above the fold — the hero headline (Fraunces) and the UI
+ * The two faces above the fold — the hero headline (Besley) and the UI
  * sans (Epilogue) — are preloaded so the headline does not swap late.
  */
 import { preload } from 'react-dom'
 
-import '@fontsource-variable/fraunces/opsz.css'
-import '@fontsource-variable/fraunces/opsz-italic.css'
+import '@fontsource-variable/besley/wght.css'
 import '@fontsource-variable/epilogue/wght.css'
 import '@fontsource/libre-baskerville/latin-400.css'
 import '@fontsource/libre-baskerville/latin-400-italic.css'
@@ -21,7 +20,7 @@ import '@fontsource/dm-mono/latin-300.css'
 import '@fontsource/dm-mono/latin-400.css'
 import '@fontsource/dm-mono/latin-500.css'
 
-import display from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url'
+import display from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url'
 import ui from '@fontsource-variable/epilogue/files/epilogue-latin-wght-normal.woff2?url'
 
 export function preloadFonts() {

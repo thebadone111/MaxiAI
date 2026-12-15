@@ -31,7 +31,7 @@ export function LegalHero({ eyebrow, title, lead, updated, meta = [] }) {
         <Reveal variant="rule" as="hr" delay={150} className="mt-6 mb-10" />
 
         <Reveal variant="up" delay={250}>
-          <h1 className="font-display text-[40px] md:text-[72px] leading-[1.02] font-light text-ink max-w-[900px]">
+          <h1 className="font-display text-[40px] md:text-[72px] leading-[1.02] font-normal text-ink max-w-[900px]">
             {title}
           </h1>
         </Reveal>

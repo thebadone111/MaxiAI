@@ -37,16 +37,16 @@ In the code panels it marks only the live thing: the hot node, the packet, the H
 
 | Role | Family | Notes |
 |---|---|---|
-| Display `h1`–`h4` | Fraunces (variable, opsz) | Light (300) for heroes and section heads, semibold for cards |
+| Display `h1`–`h4` | Besley (variable, wght 400–900) | Regular (400) for heroes and section heads, semibold for cards |
 | Prose | Libre Baskerville 400 / italic | Leads and body copy |
 | UI | Epilogue (variable) | Nav, buttons, form fields |
 | Technical | DM Mono 300/400/500 | Eyebrows, indices, prices, readouts, every "instrument" label |
 
 All four are **self-hosted** through `@fontsource` ([`src/fonts.js`](src/fonts.js)). The site
-makes no request to any Google host. Fraunces and Epilogue (above the fold) are preloaded.
+makes no request to any Google host. Besley and Epilogue (above the fold) are preloaded.
 
 `<em>` inside a heading keeps the heading's face, weight and colour and gets the mark's double rule under it (a double underline in signal red). Use it once per page at most, in the hero; section heads, cards and CTAs carry none. The wordmark "Maxi" is live
-Fraunces at `opsz 144`, weight 400, matching the PNG lockup.
+Besley, weight 400. (Moved from Fraunces on 15 Dec 2026; the PNG lockups still show the old face until they are re-exported.)
 
 ## 3. The mark
 

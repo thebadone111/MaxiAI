@@ -147,7 +147,7 @@ function Track({ items, eyebrow, title, lead }) {
             <div className="max-w-[720px]">
               <span className="eyebrow">{eyebrow}</span>
               <span className="signal-rule mb-8 mt-5" />
-              <h2 className="font-display text-[56px] font-light leading-[1.05] text-paper">{title}</h2>
+              <h2 className="font-display text-[56px] font-normal leading-[1.05] text-paper">{title}</h2>
               {lead && <p className="mt-6 max-w-[620px] font-prose text-[19px] leading-[1.65] text-paper/85">{lead}</p>}
             </div>
             <p className="tabular m-0 font-mono text-[52px] font-light leading-none text-signal">
@@ -231,7 +231,7 @@ export function Manifesto({ text, className = '' }) {
 
   return (
     <div>
-      <p ref={ref} className={`mf-text font-display text-[30px] font-light leading-[1.3] md:text-[46px] ${className}`}>
+      <p ref={ref} className={`mf-text font-display text-[30px] font-normal leading-[1.3] md:text-[46px] ${className}`}>
         {words.map((w, i) => (
           <span key={i}>
             <span ref={(el) => { spans.current[i] = el; }} className="mf-word lit">{w}</span>{' '}

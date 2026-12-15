@@ -32,7 +32,7 @@ function Hero({ eyebrow, title, lead, actions, meta, status = STATUS, visual }) 
           <span className="signal-rule hero-rule mb-8 mt-5 md:mb-10 md:mt-6" style={r(80)} />
 
           <h1
-            className={`hero-rise max-w-[900px] font-display text-[clamp(2.25rem,11vw,2.875rem)] font-light leading-[1.04] text-ink ${
+            className={`hero-rise max-w-[900px] font-display text-[clamp(2.25rem,11vw,2.875rem)] font-normal leading-[1.04] text-ink ${
               visual ? 'md:text-[68px] xl:text-[76px]' : 'md:text-[80px] xl:text-[88px]'
             }`}
             style={r(120, 700)}

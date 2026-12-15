@@ -14,7 +14,7 @@ function Footer() {
       <div className="wrap border-b border-paper/10 pb-14 pt-20 md:pb-20 md:pt-32">
         <Reveal variant="rule" />
         <Reveal variant="up" delay={120}>
-          <p className="mt-8 max-w-[14ch] font-display text-[clamp(2.5rem,11vw,2.875rem)] font-light leading-[1.02] tracking-[-0.02em] text-paper md:text-[88px]">
+          <p className="mt-8 max-w-[14ch] font-display text-[clamp(2.5rem,11vw,2.875rem)] font-normal leading-[1.02] tracking-[-0.02em] text-paper md:text-[88px]">
             Built for the third year.
           </p>
         </Reveal>

@@ -21,7 +21,7 @@
   --color-stone:     #E3E1EA;  /* hairlines, dividers (ink-tinted) */
   --color-signal:    #C0392B;  /* signal red: the rules in the mark. ~3% of a page */
 
-  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-display: 'Besley Variable', 'Besley', Georgia, serif;
   --font-prose:   'Libre Baskerville', Georgia, serif;
   --font-ui:      'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
   --font-mono:    'DM Mono', ui-monospace, monospace;

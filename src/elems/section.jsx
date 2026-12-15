@@ -34,7 +34,7 @@ export function SectionHead({ eyebrow, title, lead, dark = false, align = 'left'
       </Reveal>
       <Reveal variant="rule" as="hr" delay={100} className={`mb-8 mt-5 ${align === 'center' ? 'mx-auto' : ''}`} />
       <Reveal variant="up" delay={180}>
-        <h2 className={`font-display text-[clamp(1.875rem,8.5vw,2.25rem)] font-light leading-[1.08] md:text-[56px] md:leading-[1.05] ${dark ? 'text-paper' : 'text-ink'}`}>
+        <h2 className={`font-display text-[clamp(1.875rem,8.5vw,2.25rem)] font-normal leading-[1.08] md:text-[56px] md:leading-[1.05] ${dark ? 'text-paper' : 'text-ink'}`}>
           {title}
         </h2>
       </Reveal>
@@ -172,7 +172,7 @@ export function CTA({
             <div className="relative max-w-[700px]">
               <Decode text={eyebrow} className="eyebrow" />
               <Reveal variant="rule" as="hr" delay={150} className="mb-8 mt-5" />
-              <h2 className="font-display text-[clamp(1.75rem,8vw,2.25rem)] font-light leading-[1.08] text-paper md:text-[52px] md:leading-[1.05]">
+              <h2 className="font-display text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-[1.08] text-paper md:text-[52px] md:leading-[1.05]">
                 {title}
               </h2>
               {body && (

@@ -69,7 +69,7 @@ function Logo({ inverse }) {
       <span aria-hidden="true" className="h-10 w-px bg-current opacity-50" />
       <span
         className="font-display text-[29px] leading-none transition-colors group-hover:text-signal"
-        style={{ fontWeight: 400, fontVariationSettings: '"opsz" 144' }}
+        style={{ fontWeight: 400 }}
       >
         Maxi
       </span>
@@ -183,7 +183,7 @@ function Header() {
             <span className="eyebrow mb-4">Navigation</span>
             {[{ to: '/en/home', label: 'Home' }, ...LINKS, { to: '/en/contact-us', label: 'Contact' }].map((l, i) => (
               <span key={l.to} className="menu-line overflow-hidden" style={{ '--i': i }}>
-                <Link to={l.to} onClick={() => setOpen(false)} className="block font-display text-[40px] font-light leading-[1.15] hover:text-signal">
+                <Link to={l.to} onClick={() => setOpen(false)} className="block font-display text-[40px] font-normal leading-[1.15] hover:text-signal">
                   {l.label}
                 </Link>
               </span>

@@ -65,7 +65,7 @@ function ContactUsEn() {
             <Reveal variant="up">
               <a
                 href={`mailto:${contact.email}`}
-                className="link-sweep break-all font-display text-[clamp(1.75rem,8vw,3.5rem)] font-light leading-tight text-ink transition-colors hover:text-signal"
+                className="link-sweep break-all font-display text-[clamp(1.75rem,8vw,3.5rem)] font-normal leading-tight text-ink transition-colors hover:text-signal"
               >
                 {contact.email}
               </a>

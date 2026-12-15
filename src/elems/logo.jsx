@@ -32,7 +32,7 @@ export function Mark({ className = '', tone = 'ink', title, rulesClassName = '',
 
 /**
  * The lockup, as in maxi-lockup.png: mark, a hairline, then "Maxi" set live
- * in Fraunces at its high optical size (the Didone cut the PNG uses). Live
+ * in Besley (the site's display face). Live
  * text rather than the PNG, so it is crisp at every size and recolours with
  * its context.
  *
@@ -52,7 +52,6 @@ export function Lockup({ tone = 'ink', size = 36, className = '' }) {
         style={{
           fontSize: size * 0.86,
           fontWeight: 400,
-          fontVariationSettings: '"opsz" 144',
           letterSpacing: '-0.01em',
         }}
       >
