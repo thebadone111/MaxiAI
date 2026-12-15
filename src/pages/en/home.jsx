@@ -97,40 +97,6 @@ function HomeEn() {
         />
       </Section>
 
-      {/* Selected engagements */}
-      <Section dark>
-        <SectionHead
-          dark
-          eyebrow="Selected engagements"
-          title="The companies we keep."
-          lead="We don't publish client work as a matter of course, because discretion is part of what we're paid for. These four clients are the exceptions, and are happy to be listed."
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
-          {[
-            { name: 'Minifinans AB', sector: 'Financial services · Sweden', work: 'Website and AI integration.' },
-            { name: 'Ashford Partners Ltd', sector: 'Advisory · United Kingdom', work: 'Corporate branding and digital suite.' },
-            { name: 'Nordic Fiber', sector: 'Infrastructure · Sweden', work: 'Cybersecurity review and infrastructure.' },
-            { name: 'sconcierge', sector: 'Hospitality · Malta', work: 'Operational software.' },
-          ].map((c, i) => (
-            <Reveal key={i} variant="up" delay={i * 110} className="bg-ink p-7 md:p-10 flex flex-col justify-between gap-6 lg:min-h-[260px] lift">
-              <Index n={i + 1} />
-              <div>
-                <h4 className="font-display font-semibold text-[24px] leading-tight text-paper">{c.name}</h4>
-                <p className="font-mono text-[11px] tracking-widest uppercase text-paper/70 mt-3 leading-snug">{c.sector}</p>
-                <p className="font-prose text-[15px] text-paper mt-4 leading-snug">{c.work}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal variant="fade" delay={300}>
-          <p className="font-prose italic text-[17px] text-paper/70 mt-10">
-            Most clients we've had for years. None we've lost to dissatisfaction.
-          </p>
-        </Reveal>
-      </Section>
-
       <CTA
         eyebrow="Begin"
         title="A short conversation is the fastest way to find out if we fit."
