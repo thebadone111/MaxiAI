@@ -49,7 +49,7 @@ function ContactUsEn() {
       <Hero
         eyebrow="Contact"
         title={<>Tell us what <em>you're working on.</em></>}
-        lead="Thirty minutes is usually enough for both of us to know whether this is worth continuing. If it isn't, we'll say so — we'd rather turn work down than take it on badly."
+        lead="Thirty minutes is usually enough for both of us to know whether this is worth continuing. If it isn't, we'll say so: we'd rather turn work down than take it on badly."
         meta={[
           { label: 'Response time', value: 'Within one working day' },
           { label: 'Office', value: 'London' },
@@ -85,7 +85,7 @@ function ContactUsEn() {
               <ul className="mt-5 max-w-[560px] space-y-3">
                 {[
                   'what the business does, and roughly how big it is;',
-                  'what needs doing — or what keeps breaking;',
+                  'what needs doing, or what keeps breaking;',
                   'any timing that matters.',
                 ].map((t) => (
                   <li key={t} className="flex gap-3 font-prose text-[17px] leading-[1.6] text-ink-soft">
@@ -95,7 +95,7 @@ function ContactUsEn() {
                 ))}
               </ul>
               <p className="mt-8 max-w-[560px] font-prose text-[16px] italic leading-relaxed text-ink-mid">
-                Please don&rsquo;t send anything confidential in a first email — we&rsquo;ll agree a proper
+                Please don&rsquo;t send anything confidential in a first email. We&rsquo;ll agree a proper
                 route for that once we&rsquo;ve spoken.
               </p>
             </Reveal>

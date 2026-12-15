@@ -15,7 +15,7 @@ function Footer() {
         <Reveal variant="rule" />
         <Reveal variant="up" delay={120}>
           <p className="mt-8 max-w-[14ch] font-display text-[clamp(2.5rem,11vw,2.875rem)] font-light leading-[1.02] tracking-[-0.02em] text-paper md:text-[88px]">
-            Built for the <em className="font-normal italic text-signal">third year.</em>
+            Built for the third year.
           </p>
         </Reveal>
         <Reveal variant="up" delay={240} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">

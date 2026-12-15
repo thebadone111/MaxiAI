@@ -57,7 +57,7 @@ const K = 9;
 
 const STEPS = [
   { n: '01', title: 'Ingest', body: 'Every email, document and record becomes a vector.' },
-  { n: '02', title: 'Embed', body: 'Related things land near each other — clients, invoices, decisions.' },
+  { n: '02', title: 'Embed', body: 'Related things land near each other: clients, invoices, decisions.' },
   { n: '03', title: 'Connect', body: 'A graph of who, what and why, kept up to date.' },
   { n: '04', title: 'Recall', body: 'Ask a question; it finds the memories that answer it.' },
 ];

@@ -84,10 +84,20 @@
     text-wrap: pretty;
   }
 
+  /* Emphasis in a heading is the mark's double rule under the words, in
+     the heading's own face and colour. Use it once per page at most: the
+     hero carries it, section heads do not. */
   h1 em, h2 em, h3 em {
-    font-style: italic;
-    color: var(--color-signal);
-    font-weight: 400;
+    font-style: inherit;
+    font-weight: inherit;
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: double;
+    text-decoration-color: var(--color-signal);
+    text-decoration-thickness: 0.035em;
+    text-underline-offset: 0.14em;
+    text-decoration-skip-ink: none;
+    box-decoration-break: clone;
   }
 
   table, .tabular { font-variant-numeric: tabular-nums; }

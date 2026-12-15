@@ -20,15 +20,17 @@ utilities (with `/opacity` variants) automatically. **Never hard-code a hex valu
 |---|---|---|
 | `ink` | `#1C1A2E` | Primary text, the wordmark, dark bands, the intro ground |
 | `ink-2` | `#24223A` | Raised surfaces on ink (code panels on dark sections, the editor body) |
-| `ink-soft` | `#2A2842` | Prose on cream |
+| `ink-soft` | `#2A2842` | Prose on paper |
 | `ink-mid` | `#4A4860` | Captions, metadata |
 | `mist` | `#9A95A8` | Labels on ink |
-| `cream` | `#FAF7F0` | The ground |
-| `cream-deep` | `#F2EEE3` | Hover rows, alternating bands |
-| `stone` | `#E8E4D8` | Hairlines and dividers |
+| `paper` | `#FFFFFF` | The ground (paper white) |
+| `paper-deep` | `#F3F2F6` | Hover rows, alternating bands: paper with a trace of the ink's violet |
+| `stone` | `#E3E1EA` | Hairlines and dividers (ink-tinted) |
 | `signal` | `#C0392B` | The red of the mark's two rules. About 3% of any page |
 
-Signal red is **rationed**: one live element per component (a rule, a pulse, an accent word).
+Signal red is **rationed**: one live element per component (a rule, a pulse, an emphasised word).
+
+The ground moved from warm cream (`#FAF7F0`) to paper white on 15 Dec 2026, because cream with a serif and a rust accent reads as the stock "Claude" look. The red did not change.
 In the code panels it marks only the live thing: the hot node, the packet, the HQ city.
 
 ## 2. Type
@@ -43,7 +45,7 @@ In the code panels it marks only the live thing: the hot node, the packet, the H
 All four are **self-hosted** through `@fontsource` ([`src/fonts.js`](src/fonts.js)). The site
 makes no request to any Google host. Fraunces and Epilogue (above the fold) are preloaded.
 
-`<em>` inside a heading is italic, regular weight, signal red. The wordmark "Maxi" is live
+`<em>` inside a heading keeps the heading's face, weight and colour and gets the mark's double rule under it (a double underline in signal red). Use it once per page at most, in the hero; section heads, cards and CTAs carry none. The wordmark "Maxi" is live
 Fraunces at `opsz 144`, weight 400, matching the PNG lockup.
 
 ## 3. The mark
@@ -149,7 +151,7 @@ A stock-photography variant was built alongside and rejected. It is in the histo
 ## 7. Chrome and signature details
 
 - **Header:** fixed. It hides on scroll down past 200px and returns on scroll up, turns
-  translucent cream with a blur past 40px, and fills a 1px signal progress rule along its
+  translucent paper with a blur past 40px, and fills a 1px signal progress rule along its
   foot. It carries `data-header-mark`, which the intro lands on.
 - **Page curtain:** an ink panel with the mark and the destination's name covers each route
   change and lifts away. Skipped on the first load, on hash-only navigation, and under reduced

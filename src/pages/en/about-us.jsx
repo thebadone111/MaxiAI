@@ -13,7 +13,7 @@ function AboutUsEn() {
       <Hero
         eyebrow="About"
         title={<>A small London studio, <em>doing the work.</em></>}
-        lead="Maxi AI Development was incorporated in London in 2024 by two founders who'd rather build the company than talk about building it. We do consultancy that pays the bills, and product work that's quietly building into the company's second act."
+        lead="Maxi AI Development was incorporated in London in 2024 by two founders who'd rather build the company than talk about building it. We do consultancy that pays the bills, and product work that's growing into the company's second act."
         meta={[
           { label: 'Incorporated', value: '2024 · London' },
           { label: 'Founders', value: '2' },
@@ -24,7 +24,7 @@ function AboutUsEn() {
       <Section>
         <SectionHead
           eyebrow="The Founders"
-          title={<>Two complementary halves of <em>one practice.</em></>}
+          title="Two complementary halves of one practice."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-stone border border-stone">
@@ -35,7 +35,7 @@ function AboutUsEn() {
               Commercial · Marketing · Brand
             </p>
             <p className="font-prose text-[18px] text-ink-soft leading-relaxed">
-              Oliver leads the commercial side of the business — the conversations with clients, the brand voice, the way the company shows up in the world. The reason most clients hear of us in the first place.
+              Oliver leads the commercial side of the business: the conversations with clients, the brand voice, the way the company shows up in the world. The reason most clients hear of us in the first place.
             </p>
           </Reveal>
 
@@ -46,7 +46,7 @@ function AboutUsEn() {
               Technical lead · Architecture · Delivery
             </p>
             <p className="font-prose text-[18px] text-ink-soft leading-relaxed">
-              Tiger owns the architecture, the delivery, and the long-term direction of the product work. The person actually writing the code on most engagements, and the person you'll speak to about what's possible.
+              Tiger owns the architecture, the delivery, and the long-term direction of the product work. The person writing the code on most engagements, and the person you'll speak to about what's possible.
             </p>
           </Reveal>
         </div>
@@ -57,8 +57,8 @@ function AboutUsEn() {
         <SectionHead
           dark
           eyebrow="Where we work"
-          title={<>London-based. Useful in <em>four markets.</em></>}
-          lead="The studio is registered and run from London, and our work has never been confined to it. Our long-running clients sit across the United Kingdom, Sweden, Malta and Hong Kong — markets where the appetite for careful, technical work is consistently underserved."
+          title="London-based. Useful in four markets."
+          lead="The studio is registered and run from London, and our work has never been confined to it. Our long-running clients sit across the United Kingdom, Sweden, Malta and Hong Kong, markets where the appetite for careful, technical work is consistently underserved."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
@@ -76,12 +76,12 @@ function AboutUsEn() {
       <Section>
         <SectionHead
           eyebrow="Operating principles"
-          title={<>What we're willing to be known <em>for.</em></>}
+          title="What we're willing to be known for."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {[
-            { n: '01', title: 'Build for the third year', body: 'Most software lives or dies in year three. We optimise for that year, not for the launch tweet.' },
+            { n: '01', title: 'Build for the third year', body: "Most software lives or dies in year three. So that's the year we build for." },
             { n: '02', title: 'Speak plainly', body: "No jargon designed to keep you out of the conversation. If we can't explain it in plain English, we don't understand it well enough to ship it." },
             { n: '03', title: 'One engineer per client', body: 'The person who writes your code is the person you call. The shortest possible path between a question and an answer.' },
             { n: '04', title: 'Discretion is part of the work', body: "We work with founders, financial firms and creators whose audiences number in the millions. We don't talk about it unless they ask us to." },
@@ -97,7 +97,7 @@ function AboutUsEn() {
 
       <CTA
         eyebrow="Get in touch"
-        title={<>The best way to know if we fit is to <em>ask.</em></>}
+        title="The best way to know if we fit is to ask."
         body="A short conversation, no obligation. Tell us what you're working on and we'll tell you honestly whether we can help."
       />
     </>

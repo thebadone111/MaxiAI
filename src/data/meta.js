@@ -12,12 +12,12 @@ export const routeMeta = {
   '/en/home': {
     title: 'Maxi AI Development — Software, security and IT infrastructure for growing businesses',
     description:
-      'A small London studio providing websites, cybersecurity, IT infrastructure and a private AI brain for your company — for businesses in the UK, Sweden, Malta and Hong Kong. One dedicated engineer per client.',
+      'A small London studio providing websites, cybersecurity, IT infrastructure and a private AI brain for your company, for businesses in the UK, Sweden, Malta and Hong Kong. One dedicated engineer per client.',
   },
   '/en/services': {
     title: 'Outsourced IT support, security and web development for small businesses — London',
     description:
-      'Websites and hosting, Cyber Essentials and security, Microsoft 365 and IT infrastructure, and bespoke software — from one dedicated engineer. London, working across the UK, Sweden, Malta and Hong Kong.',
+      'Websites and hosting, Cyber Essentials and security, Microsoft 365 and IT infrastructure, and bespoke software, from one dedicated engineer. London, working across the UK, Sweden, Malta and Hong Kong.',
   },
   '/en/ai-brain': {
     title: 'Your company’s own AI brain — Maxi AI Development',

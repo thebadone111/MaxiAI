@@ -20,7 +20,7 @@ const STEPS = [
   },
   {
     title: 'Organise',
-    body: 'Documents, decisions and conversations become a structured memory of the business — people, clients, projects, and what was agreed with whom.',
+    body: 'Documents, decisions and conversations become a structured memory of the business: people, clients, projects, and what was agreed with whom.',
   },
   {
     title: 'Ask and act',
@@ -39,8 +39,8 @@ function AIBrainEn() {
 
       <Hero
         eyebrow="Tier 02 · The company brain"
-        title={<>Your company's own <em>AI brain</em> — one that knows the business, and acts on it.</>}
-        lead="Every business already has a brain. It's scattered across inboxes, shared drives, spreadsheets and the heads of the three people who never take a holiday. We give it a home: a private AI that reads your systems, learns how the business really runs, answers anyone on the team, and does the work — not just the talking."
+        title={<>Your company's own <em>AI brain</em>, one that knows the business and acts on it.</>}
+        lead="Every business already has a brain. It's scattered across inboxes, shared drives, spreadsheets and the heads of the three people who never take a holiday. We give it a home: a private AI that reads your systems, learns how the business runs, answers anyone on the team, and does the work as well as the talking."
         actions={{
           primary: { to: '/en/contact-us', label: 'Talk to us' },
           secondary: { to: '/en/ai-brain#how-it-works', label: 'or see how it works' },
@@ -57,10 +57,10 @@ function AIBrainEn() {
         <SectionHead
           dark
           eyebrow="What it is"
-          title={<>Not a chatbot. A <em>memory</em> with hands.</>}
+          title="A memory with hands."
         />
         <div className="mb-16 max-w-[1000px] md:mb-20">
-          <Manifesto text="Off-the-shelf AI assistants know the internet. They don't know your clients, your prices, the decision you made in March, or why you made it. A company brain does — because it's wired into the places that knowledge already lives." />
+          <Manifesto text="Off-the-shelf AI assistants know the internet. They don't know your clients, your prices, the decision you made in March, or why you made it. A company brain does, because it's wired into the places that knowledge already lives." />
         </div>
 
         <FeatureGrid
@@ -92,22 +92,22 @@ function AIBrainEn() {
       <ProcessTrack
         id="how-it-works"
         eyebrow="How it works"
-        title={<>Wired into the systems you <em>already run.</em></>}
-        lead="No new platform to move to. The brain plugs into the tools your team uses today and sits quietly behind them."
+        title="Wired into the systems you already run."
+        lead="No new platform to move to. The brain plugs into the tools your team uses today and works behind them."
         items={STEPS}
       />
 
       <Section>
         <SectionHead
           eyebrow="What teams use it for"
-          title={<>The questions that used to need <em>the one person who knows.</em></>}
+          title="The questions that used to need the one person who knows."
         />
         <RuledPoints
           size="lg"
           items={[
             { title: 'Answers, with sources', body: '"What did we quote that client last spring?" Answered in seconds, with a link to the email it came from.' },
-            { title: 'Inbox and follow-up', body: 'Triage, drafts written in your voice, chasers sent on time. Nothing quietly dropped because someone was away.' },
-            { title: 'Onboarding', body: 'A new hire asks the brain instead of interrupting whoever has been there longest — and gets the real answer, not the handbook one.' },
+            { title: 'Inbox and follow-up', body: 'Triage, drafts written in your voice, chasers sent on time. Nothing dropped because someone was away.' },
+            { title: 'Onboarding', body: 'A new hire asks the brain instead of interrupting whoever has been there longest, and gets the answer the team would give.' },
             { title: 'Reporting', body: 'Weekly summaries of clients, cash and pipeline, written from the source data rather than from memory on a Friday afternoon.' },
           ]}
         />
@@ -116,15 +116,15 @@ function AIBrainEn() {
       <Section>
         <SectionHead
           eyebrow="Why ours"
-          title={<>Your brain. Not <em>somebody else's</em> subscription.</>}
+          title="Your brain, built on your own systems."
           lead="A generic assistant rents you somebody else's idea of how a business works. We build one around yours."
         />
 
         <div className="grid grid-cols-1 gap-px border border-stone bg-stone md:grid-cols-3">
           {[
-            { title: 'Built around yours', body: 'Shaped around how your business actually runs — your clients, your prices, the way decisions get made — because it is built on your own systems, not bolted on beside them.' },
-            { title: 'Permissions and a paper trail', body: 'It sees only what the person asking is allowed to see, and every action it takes is logged — so you can always check what it did, and why.' },
-            { title: 'Built by people who run one', body: 'We run our own company on a brain like this every day. We know where it earns its keep — and where a human should stay in the loop.' },
+            { title: 'Built around yours', body: 'Shaped around how your business runs: your clients, your prices, the way decisions get made. It is built into your own systems rather than bolted on beside them.' },
+            { title: 'Permissions and a paper trail', body: 'It sees only what the person asking is allowed to see, and every action it takes is logged, so you can always check what it did and why.' },
+            { title: 'Built by people who run one', body: 'We run our own company on a brain like this every day. We know where it earns its keep, and where a human should stay in the loop.' },
           ].map((s, i) => (
             <div key={i} className="bg-paper p-7 md:p-10">
               <Reveal variant="up" delay={i * 90}>
@@ -139,7 +139,7 @@ function AIBrainEn() {
 
       <CTA
         eyebrow="Begin"
-        title={<>Tell us where the <em>knowledge</em> in your business lives.</>}
+        title="Tell us where the knowledge in your business lives."
         body="That's where the brain starts. A short conversation, a clear scope, and a written proposal before anything is built."
         secondary={{ to: '/en/services#pricing', label: 'or see what we charge' }}
       />

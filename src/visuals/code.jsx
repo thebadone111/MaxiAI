@@ -380,7 +380,7 @@ const P = (t) => ['p', t];
 const F = (t) => ['f', t];
 
 const CODE = [
-  [C('// care-plan.ts — what £100 a month actually runs')],
+  [C('// care-plan.ts — what £100 a month runs')],
   [K('import'), P(' { site, backup, monitor } '), K('from'), S(" '@maxi/ops'")],
   [],
   [K('export const'), P(' plan = '), F('site'), P('('), S("'your-business.co.uk'"), P(', {')],

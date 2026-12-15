@@ -10,7 +10,7 @@ function NotFound() {
           <span className="eyebrow">Error · 404</span>
           <hr className="signal-rule mt-5 mb-10" />
           <h1 className="font-display font-light text-[64px] md:text-[120px] leading-[1.02] text-ink">
-            Not <em className="text-signal not-italic italic">found.</em>
+            Not <em>found.</em>
           </h1>
           <p className="font-prose text-[18px] md:text-[20px] text-ink-mid mt-10 max-w-[520px] leading-relaxed">
             The page you were looking for isn't here. It may have moved, or perhaps it never existed in the first place.
