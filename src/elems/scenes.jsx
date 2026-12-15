@@ -50,7 +50,7 @@ function RevealScene({ label, height = '260vh', children }) {
   }, { span: true, rest: 1 });
 
   return (
-    <section ref={ref} className="relative bg-cream" style={{ height }} aria-label={label}>
+    <section ref={ref} className="relative bg-paper" style={{ height }} aria-label={label}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div
           ref={frame}
@@ -97,13 +97,13 @@ export function BrainReveal() {
  */
 function Steps({ items, dark }) {
   return (
-    <div className={`grid grid-cols-1 gap-px border ${items.length === 3 ? 'md:grid-cols-3' : items.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-2'} ${dark ? 'border-cream/10 bg-cream/10' : 'border-stone bg-stone'}`}>
+    <div className={`grid grid-cols-1 gap-px border ${items.length === 3 ? 'md:grid-cols-3' : items.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-2'} ${dark ? 'border-paper/10 bg-paper/10' : 'border-stone bg-stone'}`}>
       {items.map((s, i) => (
-        <div key={s.title} className={`${dark ? 'bg-ink' : 'bg-cream'} lift p-7 md:p-10`}>
+        <div key={s.title} className={`${dark ? 'bg-ink' : 'bg-paper'} lift p-7 md:p-10`}>
           <Reveal variant="up" delay={i * 110}>
             <span className="font-mono text-[28px] font-light text-signal">{String(i + 1).padStart(2, '0')}</span>
-            <h3 className={`mb-4 mt-6 font-display text-[24px] font-semibold ${dark ? 'text-cream' : 'text-ink'}`}>{s.title}</h3>
-            <p className={`font-prose text-[17px] leading-relaxed ${dark ? 'text-cream/90' : 'text-ink-soft'}`}>{s.body}</p>
+            <h3 className={`mb-4 mt-6 font-display text-[24px] font-semibold ${dark ? 'text-paper' : 'text-ink'}`}>{s.title}</h3>
+            <p className={`font-prose text-[17px] leading-relaxed ${dark ? 'text-paper/90' : 'text-ink-soft'}`}>{s.body}</p>
           </Reveal>
         </div>
       ))}
@@ -140,19 +140,19 @@ function Track({ items, eyebrow, title, lead }) {
   });
 
   return (
-    <section ref={ref} className="relative bg-ink text-cream" style={{ height: `${n * 55 + 60}vh` }}>
+    <section ref={ref} className="relative bg-ink text-paper" style={{ height: `${n * 55 + 60}vh` }}>
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="wrap w-full">
           <div className="flex items-end justify-between gap-10 pb-16">
             <div className="max-w-[720px]">
               <span className="eyebrow">{eyebrow}</span>
               <span className="signal-rule mb-8 mt-5" />
-              <h2 className="font-display text-[56px] font-light leading-[1.05] text-cream">{title}</h2>
-              {lead && <p className="mt-6 max-w-[620px] font-prose text-[19px] leading-[1.65] text-cream/85">{lead}</p>}
+              <h2 className="font-display text-[56px] font-light leading-[1.05] text-paper">{title}</h2>
+              {lead && <p className="mt-6 max-w-[620px] font-prose text-[19px] leading-[1.65] text-paper/85">{lead}</p>}
             </div>
             <p className="tabular m-0 font-mono text-[52px] font-light leading-none text-signal">
               <span ref={counter}>01</span>
-              <span className="text-cream/30"> / {String(n).padStart(2, '0')}</span>
+              <span className="text-paper/30"> / {String(n).padStart(2, '0')}</span>
             </p>
           </div>
         </div>
@@ -168,18 +168,18 @@ function Track({ items, eyebrow, title, lead }) {
               ref={(el) => { panels.current[i] = el; }}
               className="track-panel flex w-[46vw] max-w-[680px] shrink-0 flex-col pr-[6vw]"
             >
-              <div className="h-px w-full bg-cream/25" aria-hidden="true" />
+              <div className="h-px w-full bg-paper/25" aria-hidden="true" />
               <span className="tabular mt-6 block font-mono text-[28px] font-light text-signal" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 className="mt-4 font-display text-[30px] font-semibold text-cream">{step.title}</h3>
-              <p className="mt-4 max-w-[42ch] font-prose text-[17px] leading-relaxed text-cream/85">{step.body}</p>
+              <h3 className="mt-4 font-display text-[30px] font-semibold text-paper">{step.title}</h3>
+              <p className="mt-4 max-w-[42ch] font-prose text-[17px] leading-relaxed text-paper/85">{step.body}</p>
             </li>
           ))}
         </ol>
 
         <div className="wrap mt-16 w-full">
-          <div className="h-px w-full bg-cream/15">
+          <div className="h-px w-full bg-paper/15">
             <div ref={bar} className="h-px origin-left scale-x-0 bg-signal" />
           </div>
         </div>

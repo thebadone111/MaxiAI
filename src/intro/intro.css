@@ -37,7 +37,7 @@ html.intro-pending .hero-rise { opacity: 0; }
   overflow: hidden;
   pointer-events: none;
   container-type: size;
-  color: var(--color-cream);
+  color: var(--color-paper);
 
   --mark-h: clamp(108px, 24cqh, 232px);
   --mark-w: calc(var(--mark-h) * var(--aspect));
@@ -142,7 +142,7 @@ html.intro-pending .hero-rise { opacity: 0; }
   font-size: clamp(12px, 1.6cqw, 15px);
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: var(--color-cream);
+  color: var(--color-paper);
   white-space: nowrap;
 }
 .sig-readout {
@@ -173,7 +173,7 @@ html.intro-pending .hero-rise { opacity: 0; }
   transform: translate3d(var(--fly-dx), var(--fly-dy), 0) scale(var(--fly-s));
   transition: transform 980ms var(--ease-quart) 60ms;
 }
-/* The letter turns from cream to ink as it lands on the cream page. */
+/* The letter turns from paper to ink as it lands on the paper page. */
 .sig-fly .sig-mark-svg path:first-child { fill: var(--color-ink); }
 
 /* Reduced motion: the scene at its rest state. Every animation in the

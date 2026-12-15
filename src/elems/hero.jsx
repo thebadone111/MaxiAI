@@ -25,7 +25,7 @@ function Hero({ eyebrow, title, lead, actions, meta, status = STATUS, visual }) 
   const r = (d, dur) => ({ '--d': `${d}ms`, ...(dur && { '--dur': `${dur}ms` }) });
 
   return (
-    <section className={`relative overflow-hidden bg-cream ${arrived ? 'is-in' : ''}`}>
+    <section className={`relative overflow-hidden bg-paper ${arrived ? 'is-in' : ''}`}>
       <div className={`wrap relative pb-20 pt-14 md:pb-32 md:pt-28 ${visual ? 'lg:grid lg:grid-cols-12 lg:gap-12' : ''}`}>
         <div className={visual ? 'lg:col-span-7' : ''}>
           <span className="eyebrow hero-rise block" style={r(0, 500)}>{eyebrow}</span>

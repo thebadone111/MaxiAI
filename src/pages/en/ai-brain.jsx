@@ -126,7 +126,7 @@ function AIBrainEn() {
             { title: 'Permissions and a paper trail', body: 'It sees only what the person asking is allowed to see, and every action it takes is logged — so you can always check what it did, and why.' },
             { title: 'Built by people who run one', body: 'We run our own company on a brain like this every day. We know where it earns its keep — and where a human should stay in the loop.' },
           ].map((s, i) => (
-            <div key={i} className="bg-cream p-7 md:p-10">
+            <div key={i} className="bg-paper p-7 md:p-10">
               <Reveal variant="up" delay={i * 90}>
                 <Index n={i + 1} />
                 <h3 className="mb-4 mt-6 font-display text-[24px] font-semibold">{s.title}</h3>

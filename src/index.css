@@ -13,12 +13,12 @@
 @theme {
   --color-ink:       #1C1A2E;  /* deep ink: primary text, wordmark, dark bands */
   --color-ink-2:     #24223A;  /* a half-step up from ink: raised surfaces on dark */
-  --color-ink-soft:  #2A2842;  /* prose body on cream */
+  --color-ink-soft:  #2A2842;  /* prose body on paper */
   --color-ink-mid:   #4A4860;  /* captions, metadata */
   --color-mist:      #9A95A8;  /* labels on ink */
-  --color-cream:     #FAF7F0;  /* paper: the ground */
-  --color-cream-deep:#F2EEE3;  /* alternating bands, a half-step down */
-  --color-stone:     #E8E4D8;  /* hairlines, dividers */
+  --color-paper:     #FFFFFF;  /* paper white: the ground */
+  --color-paper-deep:#F3F2F6;  /* alternating bands: paper with a trace of the ink's violet */
+  --color-stone:     #E3E1EA;  /* hairlines, dividers (ink-tinted) */
   --color-signal:    #C0392B;  /* signal red: the rules in the mark. ~3% of a page */
 
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
@@ -53,7 +53,7 @@
   .lenis.lenis-stopped { overflow: clip; }
 
   body {
-    background: var(--color-cream);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-ui);
     font-weight: 300;
@@ -97,7 +97,7 @@
 
   ::selection {
     background: var(--color-signal);
-    color: var(--color-cream);
+    color: var(--color-paper);
   }
 
   :focus-visible {
@@ -119,7 +119,7 @@
     top: 1rem;
     padding: 0.9rem 1.4rem;
     background: var(--color-ink);
-    color: var(--color-cream);
+    color: var(--color-paper);
     font-family: var(--font-ui);
     font-size: 0.9375rem;
     font-weight: 500;
@@ -197,20 +197,20 @@
   .btn-primary:hover > span:last-child,
   .btn-ghost:hover > span:last-child { translate: 4px 0; }
 
-  .btn-primary { background: var(--color-ink); color: var(--color-cream); }
+  .btn-primary { background: var(--color-ink); color: var(--color-paper); }
   .btn-primary::before { background: var(--color-signal); }
   .btn-primary:hover { border-color: var(--color-signal); }
 
   .btn-signal { background: var(--color-signal); border-color: var(--color-signal); }
-  .btn-signal::before { background: var(--color-cream); }
-  .btn-signal:hover { color: var(--color-ink); border-color: var(--color-cream); }
+  .btn-signal::before { background: var(--color-paper); }
+  .btn-signal:hover { color: var(--color-ink); border-color: var(--color-paper); }
 
   .btn-ghost { background: transparent; color: var(--color-ink); }
   .btn-ghost::before { background: var(--color-ink); }
-  .btn-ghost:hover { color: var(--color-cream); }
+  .btn-ghost:hover { color: var(--color-paper); }
 
-  .btn-ghost.on-dark { color: var(--color-cream); border-color: var(--color-cream); }
-  .btn-ghost.on-dark::before { background: var(--color-cream); }
+  .btn-ghost.on-dark { color: var(--color-paper); border-color: var(--color-paper); }
+  .btn-ghost.on-dark::before { background: var(--color-paper); }
   .btn-ghost.on-dark:hover { color: var(--color-ink); }
 
   .btn-sm { padding: 11px 20px; font-size: 13px; }
@@ -234,8 +234,8 @@
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--color-cream) 7%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--color-cream) 7%, transparent) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-paper) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 7%, transparent) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse at 85% 15%, #000 0%, transparent 65%);
   }
@@ -356,7 +356,7 @@
   transition: color 300ms ease;
 }
 .mf-word.lit { color: inherit; }
-.mf-text { color: var(--color-cream); }
+.mf-text { color: var(--color-paper); }
 
 /* A visual panel fades in when it mounts after hydration. */
 .visual-swap { animation: visual-in 700ms var(--ease-reveal) both; }

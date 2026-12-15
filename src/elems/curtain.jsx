@@ -48,7 +48,7 @@ export default function Curtain() {
   return (
     <div key={run.id} className="curtain" aria-hidden="true">
       <div className="curtain-inner">
-        <Mark className="h-16 w-auto md:h-20" tone="cream" />
+        <Mark className="h-16 w-auto md:h-20" tone="paper" />
         <p className="curtain-name">{run.name}</p>
       </div>
       <span className="curtain-rule" />

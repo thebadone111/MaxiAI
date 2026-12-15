@@ -15,7 +15,7 @@ function Actions({ primary, secondary, dark = false, className = '' }) {
 
   const btnClass = dark ? 'btn-ghost on-dark' : 'btn-primary';
   const secondaryClass = `link-sweep font-prose italic text-[17px] transition-colors ${
-    dark ? 'text-cream/80 hover:text-signal' : 'text-ink-mid hover:text-signal'
+    dark ? 'text-paper/80 hover:text-signal' : 'text-ink-mid hover:text-signal'
   }`;
 
   return (
@@ -28,7 +28,7 @@ function Actions({ primary, secondary, dark = false, className = '' }) {
       )}
 
       {primary && secondary && (
-        <span className={`font-mono text-[13px] ${dark ? 'text-cream/40' : 'text-ink-mid'}`}>·</span>
+        <span className={`font-mono text-[13px] ${dark ? 'text-paper/40' : 'text-ink-mid'}`}>·</span>
       )}
 
       {secondary &&

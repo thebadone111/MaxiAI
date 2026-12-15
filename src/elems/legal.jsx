@@ -15,7 +15,7 @@ import Reveal from './reveal.jsx';
 
 export function LegalHero({ eyebrow, title, lead, updated, meta = [] }) {
   return (
-    <section className="bg-cream relative overflow-hidden border-b border-stone">
+    <section className="bg-paper relative overflow-hidden border-b border-stone">
       <div
         className="absolute top-0 right-0 w-[40vw] h-[40vw] rounded-full opacity-40 pointer-events-none"
         style={{
@@ -93,7 +93,7 @@ function Contents({ sections }) {
  */
 export function LegalBody({ sections }) {
   return (
-    <section className="bg-cream py-20 md:py-28">
+    <section className="bg-paper py-20 md:py-28">
       <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
         <div className="lg:col-span-3">
           <Contents sections={sections} />
@@ -201,11 +201,11 @@ export function Table({ head, rows }) {
 /** Closing note on a dark ground — where to write if something here is wrong. */
 export function LegalFootNote({ children }) {
   return (
-    <section className="bg-ink text-cream py-16">
+    <section className="bg-ink text-paper py-16">
       <div className="max-w-[860px] mx-auto px-6 md:px-10">
         <span className="eyebrow">Questions</span>
         <hr className="signal-rule mt-5 mb-8" />
-        <p className="font-prose text-[18px] md:text-[19px] leading-[1.7] text-cream">{children}</p>
+        <p className="font-prose text-[18px] md:text-[19px] leading-[1.7] text-paper">{children}</p>
       </div>
     </section>
   );

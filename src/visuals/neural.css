@@ -28,7 +28,7 @@
   text-transform: uppercase;
   color: var(--color-mist);
 }
-.neural-hud dd { margin-top: 4px; font-size: 15px; color: var(--color-cream); }
+.neural-hud dd { margin-top: 4px; font-size: 15px; color: var(--color-paper); }
 .neural-loss { grid-column: 1 / -1; }
 .neural-loss dd { display: flex; align-items: center; gap: 12px; }
 .neural-loss svg { width: 120px; height: 36px; overflow: visible; }
@@ -64,15 +64,15 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 600;
-  color: var(--color-cream);
+  color: var(--color-paper);
 }
 .neural-step-body {
   font-family: var(--font-prose);
   font-size: 15px;
   line-height: 1.5;
-  color: color-mix(in oklab, var(--color-cream) 85%, transparent);
+  color: color-mix(in oklab, var(--color-paper) 85%, transparent);
 }
-.neural-bar { height: 1px; background: color-mix(in oklab, var(--color-cream) 15%, transparent); }
+.neural-bar { height: 1px; background: color-mix(in oklab, var(--color-paper) 15%, transparent); }
 .neural-bar > span {
   display: block;
   height: 1px;

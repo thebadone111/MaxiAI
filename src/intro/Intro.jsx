@@ -113,7 +113,7 @@ function Overlay({ leaving, reduced, at, onLeave, onDone }) {
         <button
           type="button"
           onClick={exit}
-          className="py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mist transition-colors hover:text-cream"
+          className="py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mist transition-colors hover:text-paper"
         >
           Skip
         </button>
@@ -121,10 +121,10 @@ function Overlay({ leaving, reduced, at, onLeave, onDone }) {
           ref={enter}
           type="button"
           onClick={exit}
-          className="relative flex h-16 w-16 items-center justify-center font-mono text-[10px] uppercase tracking-[0.22em] text-cream"
+          className="relative flex h-16 w-16 items-center justify-center font-mono text-[10px] uppercase tracking-[0.22em] text-paper"
         >
           <svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90" aria-hidden="true">
-            <circle cx="32" cy="32" r="31" fill="none" stroke="var(--color-cream)" strokeOpacity="0.18" />
+            <circle cx="32" cy="32" r="31" fill="none" stroke="var(--color-paper)" strokeOpacity="0.18" />
             <circle
               cx="32" cy="32" r="31" fill="none"
               stroke="var(--color-signal)"

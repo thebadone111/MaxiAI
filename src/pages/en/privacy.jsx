@@ -764,7 +764,7 @@ function PrivacyEn() {
         <Xlink to="/en/tos">Terms of Service</Xlink>.
         <br />
         <br />
-        <span className="text-cream/70">
+        <span className="text-paper/70">
           Revised {legalUpdated}: the site no longer loads typefaces from Google, and the
           enquiry form (and with it EmailJS) has been removed — you contact us by email. Neither
           Google nor EmailJS now receives any visitor data.

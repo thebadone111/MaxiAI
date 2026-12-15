@@ -9,7 +9,7 @@ import { Decode } from './live.jsx';
 
 export function Section({ children, dark = false, className = '', id }) {
   return (
-    <section id={id} className={`${dark ? 'bg-ink text-cream' : 'bg-cream text-ink'} py-20 md:py-32 ${className}`}>
+    <section id={id} className={`${dark ? 'bg-ink text-paper' : 'bg-paper text-ink'} py-20 md:py-32 ${className}`}>
       <div className="wrap">{children}</div>
     </section>
   );
@@ -34,13 +34,13 @@ export function SectionHead({ eyebrow, title, lead, dark = false, align = 'left'
       </Reveal>
       <Reveal variant="rule" as="hr" delay={100} className={`mb-8 mt-5 ${align === 'center' ? 'mx-auto' : ''}`} />
       <Reveal variant="up" delay={180}>
-        <h2 className={`font-display text-[clamp(1.875rem,8.5vw,2.25rem)] font-light leading-[1.08] md:text-[56px] md:leading-[1.05] ${dark ? 'text-cream' : 'text-ink'}`}>
+        <h2 className={`font-display text-[clamp(1.875rem,8.5vw,2.25rem)] font-light leading-[1.08] md:text-[56px] md:leading-[1.05] ${dark ? 'text-paper' : 'text-ink'}`}>
           {title}
         </h2>
       </Reveal>
       {lead && (
         <Reveal variant="up" delay={300}>
-          <p className={`mt-6 font-prose text-[18px] leading-[1.65] md:mt-8 md:text-[21px] ${dark ? 'text-cream/90' : 'text-ink-soft'}`}>
+          <p className={`mt-6 font-prose text-[18px] leading-[1.65] md:mt-8 md:text-[21px] ${dark ? 'text-paper/90' : 'text-ink-soft'}`}>
             {lead}
           </p>
         </Reveal>
@@ -53,15 +53,15 @@ export function SectionHead({ eyebrow, title, lead, dark = false, align = 'left'
 export function FeatureGrid({ items, columns = 3, dark = false }) {
   const colsClass = columns === 2 ? 'md:grid-cols-2' : columns === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3';
   return (
-    <div className={`grid grid-cols-1 ${colsClass} gap-px border ${dark ? 'border-cream/10 bg-cream/10' : 'border-stone bg-stone'}`}>
+    <div className={`grid grid-cols-1 ${colsClass} gap-px border ${dark ? 'border-paper/10 bg-paper/10' : 'border-stone bg-stone'}`}>
       {items.map((it, i) => (
-        <div key={i} className={`${dark ? 'bg-ink' : 'bg-cream'} lift group relative p-7 md:p-10`}>
+        <div key={i} className={`${dark ? 'bg-ink' : 'bg-paper'} lift group relative p-7 md:p-10`}>
           <Reveal variant="up" delay={i * 90}>
             <Index n={i + 1} />
-            <h3 className={`mb-4 mt-6 font-display text-[22px] font-semibold md:text-[26px] ${dark ? 'text-cream' : 'text-ink'}`}>
+            <h3 className={`mb-4 mt-6 font-display text-[22px] font-semibold md:text-[26px] ${dark ? 'text-paper' : 'text-ink'}`}>
               {it.title}
             </h3>
-            <p className={`font-prose text-[17px] leading-[1.65] ${dark ? 'text-cream/90' : 'text-ink-soft'}`}>
+            <p className={`font-prose text-[17px] leading-[1.65] ${dark ? 'text-paper/90' : 'text-ink-soft'}`}>
               {it.body}
             </p>
           </Reveal>
@@ -86,7 +86,7 @@ export function PriceTable({ rows, footnote }) {
           key={i}
           variant="up"
           delay={i * 70}
-          className="group grid grid-cols-1 gap-3 border-b border-stone py-8 transition-colors hover:bg-cream-deep md:grid-cols-12 md:items-baseline md:gap-8 md:px-4"
+          className="group grid grid-cols-1 gap-3 border-b border-stone py-8 transition-colors hover:bg-paper-deep md:grid-cols-12 md:items-baseline md:gap-8 md:px-4"
         >
           <div className="md:col-span-4">
             <h3 className="font-display text-[22px] font-semibold text-ink md:text-[26px]">{r.label}</h3>
@@ -117,7 +117,7 @@ export function TwoColumnList({ columns }) {
   return (
     <div className="grid grid-cols-1 gap-px border border-stone bg-stone md:grid-cols-2">
       {columns.map((col, i) => (
-        <div key={i} className="bg-cream p-7 md:p-12">
+        <div key={i} className="bg-paper p-7 md:p-12">
           <Reveal variant="up" delay={i * 110}>
             <Index n={i + 1} />
             <h3 className="mb-6 mt-6 font-display text-[24px] font-semibold text-ink">{col.title}</h3>
@@ -163,20 +163,20 @@ export function CTA({
   secondary,
 }) {
   return (
-    <section className="bg-cream py-20 md:py-32">
+    <section className="bg-paper py-20 md:py-32">
       <div className="wrap">
         <Reveal variant="up">
-          <div className="cta-panel relative overflow-hidden rounded-[2px] bg-ink px-6 py-10 text-cream sm:p-10 md:p-20">
+          <div className="cta-panel relative overflow-hidden rounded-[2px] bg-ink px-6 py-10 text-paper sm:p-10 md:p-20">
             <div aria-hidden="true" className="cta-glow" />
             <div aria-hidden="true" className="cta-grid" />
             <div className="relative max-w-[700px]">
               <Decode text={eyebrow} className="eyebrow" />
               <Reveal variant="rule" as="hr" delay={150} className="mb-8 mt-5" />
-              <h2 className="font-display text-[clamp(1.75rem,8vw,2.25rem)] font-light leading-[1.08] text-cream md:text-[52px] md:leading-[1.05]">
+              <h2 className="font-display text-[clamp(1.75rem,8vw,2.25rem)] font-light leading-[1.08] text-paper md:text-[52px] md:leading-[1.05]">
                 {title}
               </h2>
               {body && (
-                <p className="mt-6 max-w-[600px] font-prose text-[18px] leading-[1.65] text-cream/90 md:mt-8 md:text-[21px]">
+                <p className="mt-6 max-w-[600px] font-prose text-[18px] leading-[1.65] text-paper/90 md:mt-8 md:text-[21px]">
                   {body}
                 </p>
               )}
@@ -188,13 +188,13 @@ export function CTA({
 
                 {secondary && (
                   <>
-                    <span className="font-mono text-[13px] text-cream/40">·</span>
+                    <span className="font-mono text-[13px] text-paper/40">·</span>
                     {secondary.href ? (
-                      <a href={secondary.href} className="link-sweep font-prose text-[17px] italic text-cream/80 transition-colors hover:text-cream">
+                      <a href={secondary.href} className="link-sweep font-prose text-[17px] italic text-paper/80 transition-colors hover:text-paper">
                         {secondary.label}
                       </a>
                     ) : (
-                      <Link to={secondary.to} className="link-sweep font-prose text-[17px] italic text-cream/80 transition-colors hover:text-cream">
+                      <Link to={secondary.to} className="link-sweep font-prose text-[17px] italic text-paper/80 transition-colors hover:text-paper">
                         {secondary.label}
                       </Link>
                     )}

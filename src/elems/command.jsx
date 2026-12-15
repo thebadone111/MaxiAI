@@ -99,7 +99,7 @@ function Palette({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Command menu"
-        className="cmd-panel relative w-full max-w-[640px] overflow-hidden rounded-[4px] border border-ink/10 bg-cream shadow-[0_30px_80px_-20px_rgb(28_26_46/0.5)]"
+        className="cmd-panel relative w-full max-w-[640px] overflow-hidden rounded-[4px] border border-ink/10 bg-paper shadow-[0_30px_80px_-20px_rgb(28_26_46/0.5)]"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-stone px-5">
@@ -143,11 +143,11 @@ function Palette({ onClose }) {
                   onMouseMove={() => setActive(i)}
                   onClick={() => run(c)}
                   className={`mx-2 flex cursor-pointer items-center justify-between gap-6 rounded-[3px] px-3 py-2.5 ${
-                    i === active ? 'bg-ink text-cream' : 'text-ink'
+                    i === active ? 'bg-ink text-paper' : 'text-ink'
                   }`}
                 >
                   <span className="font-ui text-[15px] font-normal">{c.label}</span>
-                  <span className={`truncate font-mono text-[11px] tracking-wide ${i === active ? 'text-cream/70' : 'text-ink-mid'}`}>
+                  <span className={`truncate font-mono text-[11px] tracking-wide ${i === active ? 'text-paper/70' : 'text-ink-mid'}`}>
                     {done ? <span className="text-signal">{flash.msg} ✓</span> : c.hint}
                   </span>
                 </div>

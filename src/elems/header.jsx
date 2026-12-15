@@ -15,7 +15,7 @@ const LINKS = [
  *
  *   - Fixed. Hides once you scroll down past 200px; any scroll up brings it
  *     back (3px dead zone, so trackpad jitter does not flicker it).
- *   - Past 40px it takes a translucent cream ground with a backdrop blur and
+ *   - Past 40px it takes a translucent paper ground with a backdrop blur and
  *     a hairline, so it reads over any section.
  *   - A 1px signal rule along its foot fills with page progress.
  *   - The mark carries data-header-mark: the intro flies its own mark onto
@@ -62,10 +62,10 @@ function Logo({ inverse }) {
   return (
     <Link
       to="/en/home"
-      className={`group inline-flex items-center gap-3.5 transition-colors duration-500 ${inverse ? 'text-cream' : 'text-ink'}`}
+      className={`group inline-flex items-center gap-3.5 transition-colors duration-500 ${inverse ? 'text-paper' : 'text-ink'}`}
       aria-label="Maxi AI Development — Home"
     >
-      <Mark className="h-[34px] w-auto" tone={inverse ? 'cream' : 'ink'} data-header-mark />
+      <Mark className="h-[34px] w-auto" tone={inverse ? 'paper' : 'ink'} data-header-mark />
       <span aria-hidden="true" className="h-10 w-px bg-current opacity-50" />
       <span
         className="font-display text-[29px] leading-none transition-colors group-hover:text-signal"
@@ -106,8 +106,8 @@ function Header() {
           open
             ? 'z-50 bg-transparent'
             : solid
-              ? 'z-40 bg-cream/85 backdrop-blur-md shadow-[0_1px_0_var(--color-stone)]'
-              : 'z-40 bg-cream'
+              ? 'z-40 bg-paper/85 backdrop-blur-md shadow-[0_1px_0_var(--color-stone)]'
+              : 'z-40 bg-paper'
         }`}
       >
         <div className="wrap flex h-full items-center justify-between gap-8">
@@ -148,7 +148,7 @@ function Header() {
             <button
               type="button"
               onClick={openCommandPalette}
-              className={`p-2 font-mono text-[18px] leading-none transition-colors ${open ? 'text-cream' : 'text-ink'}`}
+              className={`p-2 font-mono text-[18px] leading-none transition-colors ${open ? 'text-paper' : 'text-ink'}`}
               aria-label="Open the command menu"
             >
               ⌕
@@ -161,8 +161,8 @@ function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
             >
-              <span className={`block h-px w-6 transition-[transform,background-color] duration-500 ${open ? 'translate-y-[3.5px] rotate-45 bg-cream' : 'bg-ink'}`} />
-              <span className={`block h-px w-6 transition-[transform,background-color] duration-500 ${open ? '-translate-y-[3.5px] -rotate-45 bg-cream' : 'bg-ink'}`} />
+              <span className={`block h-px w-6 transition-[transform,background-color] duration-500 ${open ? 'translate-y-[3.5px] rotate-45 bg-paper' : 'bg-ink'}`} />
+              <span className={`block h-px w-6 transition-[transform,background-color] duration-500 ${open ? '-translate-y-[3.5px] -rotate-45 bg-paper' : 'bg-ink'}`} />
             </button>
           </div>
         </div>
@@ -174,7 +174,7 @@ function Header() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`fixed inset-0 z-[45] bg-ink text-cream transition-transform duration-[900ms] ease-[var(--ease-quart)] lg:hidden ${
+        className={`fixed inset-0 z-[45] bg-ink text-paper transition-transform duration-[900ms] ease-[var(--ease-quart)] lg:hidden ${
           open ? 'translate-y-0' : '-translate-y-full'
         } ${open ? 'menu-open' : ''}`}
       >

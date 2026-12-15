@@ -5,7 +5,7 @@ function NotFound() {
   return (
     <>
       <PageMeta route="/en/404" />
-      <section className="bg-cream min-h-[70vh] flex items-center">
+      <section className="bg-paper min-h-[70vh] flex items-center">
         <div className="wrap py-32">
           <span className="eyebrow">Error · 404</span>
           <hr className="signal-rule mt-5 mb-10" />

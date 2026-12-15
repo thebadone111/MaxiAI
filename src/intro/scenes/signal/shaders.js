@@ -3,7 +3,7 @@
  * -> letter is written once, in `place()`, and both programs share it.
  *
  * Light on ink: colour is premultiplied and blended over, so overlapping
- * points brighten towards cream and never past it. Signal red appears in
+ * points brighten towards paper and never past it. Signal red appears in
  * exactly two places — where a scan rule passes a node, and at the head of
  * an activation running along a wire — which keeps it to the ~3% of the
  * frame the brand rations it to.
@@ -66,7 +66,7 @@ void main() {
 `
 
 export const NODE_FRAGMENT = /* glsl */ `
-uniform vec3 uCream;
+uniform vec3 uPaper;
 uniform vec3 uSignal;
 varying float vAlpha;
 varying float vHot;
@@ -75,7 +75,7 @@ void main() {
   float d = length(gl_PointCoord - 0.5);
   float a = smoothstep(0.5, 0.18, d) * vAlpha;
   if (a < 0.004) discard;
-  vec3 c = mix(uCream, uSignal, clamp(vHot, 0.0, 1.0));
+  vec3 c = mix(uPaper, uSignal, clamp(vHot, 0.0, 1.0));
   gl_FragColor = vec4(c * a, a);
 }
 `
@@ -100,7 +100,7 @@ void main() {
 `
 
 export const WIRE_FRAGMENT = /* glsl */ `
-uniform vec3 uCream;
+uniform vec3 uPaper;
 uniform vec3 uSignal;
 uniform float uWires;
 uniform float uTime;
@@ -114,7 +114,7 @@ void main() {
   float pulse = exp(-pow((vEnd - head) * 7.0, 2.0)) * step(0.55, fract(vWire * 7.13));
   float a = uWires * vSettled * (0.07 + 0.75 * pulse);
   if (a < 0.003) discard;
-  vec3 c = mix(uCream, uSignal, pulse * 0.85);
+  vec3 c = mix(uPaper, uSignal, pulse * 0.85);
   gl_FragColor = vec4(c * a, a);
 }
 `

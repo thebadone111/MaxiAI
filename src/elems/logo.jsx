@@ -8,7 +8,7 @@ import { MARK } from './mark-paths.js';
  * tools/brand/trace_mark.py; public/maxi-mark.svg is the same artwork as a
  * file. If the original vector ever turns up, regenerate both.
  *
- *   tone   — 'ink' (default) or 'cream': the letter's colour. The rules are
+ *   tone   — 'ink' (default) or 'paper': the letter's colour. The rules are
  *            always signal red.
  *   title  — accessible name; without one the mark is decorative.
  */
@@ -24,7 +24,7 @@ export function Mark({ className = '', tone = 'ink', title, rulesClassName = '',
       focusable="false"
       {...rest}
     >
-      <path d={MARK.m} fill={tone === 'cream' ? 'var(--color-cream)' : 'var(--color-ink)'} fillRule="evenodd" />
+      <path d={MARK.m} fill={tone === 'paper' ? 'var(--color-paper)' : 'var(--color-ink)'} fillRule="evenodd" />
       <path d={MARK.rules} fill="var(--color-signal)" className={rulesClassName} />
     </svg>
   );
@@ -39,7 +39,7 @@ export function Mark({ className = '', tone = 'ink', title, rulesClassName = '',
  *   size — the mark's height in px; everything else scales from it.
  */
 export function Lockup({ tone = 'ink', size = 36, className = '' }) {
-  const text = tone === 'cream' ? 'text-cream' : 'text-ink';
+  const text = tone === 'paper' ? 'text-paper' : 'text-ink';
   return (
     <span
       className={`inline-flex items-center ${text} ${className}`}

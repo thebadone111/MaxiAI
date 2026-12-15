@@ -205,7 +205,7 @@ export default function Signal({ leaving, reduced, frozen }) {
       <div className="sig-scan sig-scan-b" />
 
       <div ref={markBox} className="sig-mark">
-        <Mark className="sig-mark-svg" tone="cream" rulesClassName="sig-mark-rules" />
+        <Mark className="sig-mark-svg" tone="paper" rulesClassName="sig-mark-rules" />
       </div>
 
       <div className="sig-type">

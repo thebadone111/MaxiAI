@@ -37,7 +37,7 @@ import { markTargets } from './mark-targets'
 const PREP_CAP = 400 // ms we will spend compiling before catching up
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
-const CREAM = [0.980392, 0.968627, 0.941176] // --color-cream #FAF7F0
+const PAPER = [1, 1, 1] // --color-paper #FFFFFF
 const SIGNAL = [0.752941, 0.223529, 0.168627] // --color-signal #C0392B
 
 export function start({ holder, mark, origin, frozenAt, software }) {
@@ -72,7 +72,7 @@ export function start({ holder, mark, origin, frozenAt, software }) {
     uScanB: { value: 1e5 },
     uSize: { value: tier.size },
     uDpr: { value: 1 },
-    uCream: { value: CREAM },
+    uPaper: { value: PAPER },
     uSignal: { value: SIGNAL },
   }
 

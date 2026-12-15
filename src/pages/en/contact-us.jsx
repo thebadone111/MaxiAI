@@ -56,7 +56,7 @@ function ContactUsEn() {
         ]}
       />
 
-      <section className="bg-cream pb-24 md:pb-32">
+      <section className="bg-paper pb-24 md:pb-32">
         <div className="wrap grid grid-cols-1 gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="eyebrow">Write to us</span>

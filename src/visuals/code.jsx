@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useHydrated, useReducedMotion, useScrollProgress } from '../motion/hooks.js';
+import { useHydrated, useScrollProgress } from '../motion/hooks.js';
 import { useIntroDone } from '../intro/state.js';
 import './code.css';
 
@@ -25,27 +25,13 @@ function useDraw(from = 0.08, len = 0.42) {
   }, { rest: 1 });
 }
 
-/* A value that ticks once a second on the client, and is `initial` in the
-   prerender, on the hydration pass, and under reduced motion. */
-function useTicker(initial, next, ms = 1000) {
-  const hydrated = useHydrated();
-  const reduced = useReducedMotion();
-  const [v, setV] = useState(initial);
-  useEffect(() => {
-    if (!hydrated || reduced) return;
-    const id = setInterval(() => setV((x) => next(x)), ms);
-    return () => clearInterval(id);
-  }, [hydrated, reduced, ms]); // eslint-disable-line react-hooks/exhaustive-deps
-  return v;
-}
-
-export function Panel({ label, status = 'live', children, className = '', dark = false }) {
+export function Panel({ label, status = 'live', live = true, children, className = '', dark = false }) {
   return (
     <div className={`code-panel ${dark ? 'on-dark' : ''} ${className}`}>
       <div className="code-strip">
         <span>{label}</span>
         <span className="inline-flex items-center gap-2">
-          <span className="pulse-dot" /> {status}
+          {live && <span className="pulse-dot" />} {status}
         </span>
       </div>
       <div className="relative min-h-0 flex-1">{children}</div>
@@ -75,12 +61,13 @@ function Wire({ d, s = 0, pulse = false, dur = 2.4, delay = 0 }) {
   );
 }
 
-/* ─── Home hero: the live system ───────────────────────────────────────── */
+/* ─── Home hero: an example client system ─────────────────────────────────
+   Labelled as an example, with no ticking figures: the panel shows the
+   shape of a system we run and the terms we run it on (the same terms the
+   care-plan editor states), never invented live metrics. */
 
 export function LiveSystem() {
   const arrived = useIntroDone();
-  const latency = useTicker(42, (v) => Math.max(31, Math.min(58, v + Math.round((Math.random() - 0.5) * 8))));
-  const reqs = useTicker(1284, (v) => v + 3 + Math.round(Math.random() * 9));
   const W = 400;
   const wires = [
     ['M200 92 L200 150', 0],
@@ -91,7 +78,7 @@ export function LiveSystem() {
     ['M290 270 C290 300 200 300 200 326', 0.45],
   ];
   return (
-    <Panel label="maxi / client-system" className={`code-hero ${arrived ? 'is-in' : ''}`}>
+    <Panel label="example / client system" status="example" live={false} className={`code-hero ${arrived ? 'is-in' : ''}`}>
       <svg viewBox={`0 0 ${W} 360`} className="code-svg" aria-hidden="true">
         <defs>
           <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -108,10 +95,10 @@ export function LiveSystem() {
         <Node x={200} y={343} label="backups" sub="daily · 30d" s={0.5} />
       </svg>
       <dl className="code-metrics">
-        <div><dt>uptime · 90d</dt><dd>99.98%</dd></div>
-        <div><dt>p95 latency</dt><dd className="tabular">{latency} ms</dd></div>
-        <div><dt>requests today</dt><dd className="tabular">{reqs.toLocaleString('en-GB')}</dd></div>
-        <div><dt>last deploy</dt><dd>✓ passed</dd></div>
+        <div><dt>backups</dt><dd>daily · kept 30 days</dd></div>
+        <div><dt>uptime checks</dt><dd>every minute</dd></div>
+        <div><dt>change turnaround</dt><dd>2 working days</dd></div>
+        <div><dt>contact</dt><dd>one engineer</dd></div>
       </dl>
     </Panel>
   );
@@ -234,11 +221,10 @@ const col = (i) => 53 + i * 98;
 export function BrainMap({ dark, hero = false }) {
   const ref = useDraw();
   const arrived = useIntroDone();
-  const queries = useTicker(214, (v) => v + 1 + Math.round(Math.random() * 2), 2600);
   return (
     <div ref={hero ? undefined : ref} className="absolute inset-0">
       <Panel
-        label="company brain / your-business"
+        label="example / company brain"
         status="learning"
         dark={dark}
         className={`h-full ${hero ? `code-hero ${arrived ? 'is-in' : ''}` : ''}`}
@@ -258,7 +244,7 @@ export function BrainMap({ dark, hero = false }) {
             <rect x="-112" y="-44" width="224" height="88" rx="2" className="hot" />
             <text y="-18" textAnchor="middle" className="code-node-label">company brain</text>
             <text y="0" textAnchor="middle" className="code-node-sub">memory · reasoning · permissions</text>
-            <text y="22" textAnchor="middle" className="code-node-sub tabular">{queries} answers today · all cited</text>
+            <text y="22" textAnchor="middle" className="code-node-sub">every answer cited</text>
           </g>
 
           {ACTIONS.map((n, i) => <Node key={n.label} x={col(i)} y={379} label={n.label} sub={n.sub} s={0.4 + i * 0.05} />)}

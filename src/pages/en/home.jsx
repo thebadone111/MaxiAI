@@ -35,7 +35,7 @@ function HomeEn() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-stone border border-stone">
-          <Reveal variant="up" className="bg-cream p-7 md:p-12 lift">
+          <Reveal variant="up" className="bg-paper p-7 md:p-12 lift">
             <Index n="Tier 01" />
             <h3 className="font-display font-semibold text-[26px] md:text-[32px] mt-6 mb-5 leading-tight">
               Your on-demand <em className="text-signal not-italic">tech department.</em>
@@ -48,7 +48,7 @@ function HomeEn() {
             </Link>
           </Reveal>
 
-          <Reveal variant="up" delay={150} className="bg-cream p-7 md:p-12 lift">
+          <Reveal variant="up" delay={150} className="bg-paper p-7 md:p-12 lift">
             <Index n="Tier 02" />
             <h3 className="font-display font-semibold text-[26px] md:text-[32px] mt-6 mb-5 leading-tight">
               Your company's own <em className="text-signal not-italic">AI brain.</em>
@@ -116,16 +116,16 @@ function HomeEn() {
             <Reveal key={i} variant="up" delay={i * 110} className="bg-ink p-7 md:p-10 flex flex-col justify-between gap-6 lg:min-h-[260px] lift">
               <Index n={i + 1} />
               <div>
-                <h4 className="font-display font-semibold text-[24px] leading-tight text-cream">{c.name}</h4>
-                <p className="font-mono text-[11px] tracking-widest uppercase text-cream/70 mt-3 leading-snug">{c.sector}</p>
-                <p className="font-prose text-[15px] text-cream mt-4 leading-snug">{c.work}</p>
+                <h4 className="font-display font-semibold text-[24px] leading-tight text-paper">{c.name}</h4>
+                <p className="font-mono text-[11px] tracking-widest uppercase text-paper/70 mt-3 leading-snug">{c.sector}</p>
+                <p className="font-prose text-[15px] text-paper mt-4 leading-snug">{c.work}</p>
               </div>
             </Reveal>
           ))}
         </div>
 
         <Reveal variant="fade" delay={300}>
-          <p className="font-prose italic text-[17px] text-cream/70 mt-10">
+          <p className="font-prose italic text-[17px] text-paper/70 mt-10">
             Most clients we've had for years. None we've lost to dissatisfaction.
           </p>
         </Reveal>

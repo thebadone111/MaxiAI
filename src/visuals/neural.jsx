@@ -460,14 +460,14 @@ export default function NeuralScene() {
   const h = (k) => (el) => { hud.current[k] = el; };
 
   return (
-    <section ref={ref} className="neural relative bg-ink text-cream" style={{ height: '640vh' }} aria-labelledby="neural-title">
+    <section ref={ref} className="neural relative bg-ink text-paper" style={{ height: '640vh' }} aria-labelledby="neural-title">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 
         <div ref={headEl} className="neural-head wrap">
           <span className="eyebrow">How it learns</span>
           <span className="signal-rule mb-6 mt-5" />
-          <h2 id="neural-title" className="font-display text-[clamp(1.875rem,8vw,2.25rem)] font-light leading-[1.08] text-cream md:text-[52px] md:leading-[1.05]">
+          <h2 id="neural-title" className="font-display text-[clamp(1.875rem,8vw,2.25rem)] font-light leading-[1.08] text-paper md:text-[52px] md:leading-[1.05]">
             From scattered files to a <em>working memory.</em>
           </h2>
         </div>
