@@ -210,33 +210,21 @@ export function ProcessTrack({ items, eyebrow, title, lead, id }) {
 
 /* ─── The manifesto ─────────────────────────────────────────────────────
  *
- * After MaisonMere's Manifesto. A paragraph whose words light one at a time
- * as it scrolls through the viewport — only the words that changed are
- * touched. The text is plain text in the HTML; the dimming is decoration.
+ * The belief statement, fully readable from the start. A double signal
+ * rule (the mark's crossbar, turned upright) draws down its left margin as
+ * the paragraph scrolls through, like the ruled margin of a ledger. Only a
+ * CSS variable changes per frame; the text is never touched.
  */
 export function Manifesto({ text, className = '' }) {
-  const words = text.split(' ');
-  const spans = useRef([]);
-  // Every word starts lit, as in the prerendered HTML; the first scroll
-  // frame dims the ones the reader has not reached.
-  const lit = useRef(words.length);
-
-  const ref = useScrollProgress((p) => {
-    const n = Math.round(Math.min(1, Math.max(0, (p - 0.18) / 0.42)) * words.length);
-    if (n === lit.current) return;
-    const [a, b] = n > lit.current ? [lit.current, n] : [n, lit.current];
-    for (let i = a; i < b; i++) spans.current[i]?.classList.toggle('lit', i < n);
-    lit.current = n;
+  const ref = useScrollProgress((p, el) => {
+    const k = Math.min(1, Math.max(0, (p - 0.18) / 0.42));
+    el.style.setProperty('--mf-p', k.toFixed(3));
   }, { rest: 1 });
 
   return (
     <div>
-      <p ref={ref} className={`mf-text font-display text-[30px] font-normal leading-[1.3] md:text-[46px] ${className}`}>
-        {words.map((w, i) => (
-          <span key={i}>
-            <span ref={(el) => { spans.current[i] = el; }} className="mf-word lit">{w}</span>{' '}
-          </span>
-        ))}
+      <p ref={ref} className={`mf-text mf-rule pl-6 font-display text-[30px] font-normal leading-[1.3] md:pl-8 md:text-[46px] ${className}`}>
+        {text}
       </p>
     </div>
   );

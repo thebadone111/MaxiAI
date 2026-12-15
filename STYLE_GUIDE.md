@@ -7,7 +7,7 @@ it is in the site.
 The motion stack is ported from two sibling sites: **Minifinans** (`projects/minifin`, branch
 `motion`), which provided the scroll engine, reveals, the intro harness and the WebGL scene
 architecture, and **MaisonMere** (`web_dev/mm_consulting`), which provided the page curtain,
-the hide-on-scroll header and the manifesto word-lighting.
+the hide-on-scroll header and the manifesto (word-lighting there; replaced here by a margin rule, 15 Dec 2026).
 
 **The one rule that matters:** a `--color-*` token generates `bg-*`, `text-*` and `border-*`
 utilities (with `/opacity` variants) automatically. **Never hard-code a hex value in JSX.**
@@ -98,7 +98,7 @@ intro's exit: eyebrow 0 → rule 80 → h1 120 → lead 320 → actions 560 → 
 | `NeuralScene` ([`src/visuals/neural.jsx`](src/visuals/neural.jsx)): a 2D-canvas network over 640vh, following an eased copy of the scroll (it glides, never jumps) through four overlapping beats. Documents stream in as vectors (ingest), drift into labelled clusters while a loss curve falls (embed), wire into a knowledge graph with travelling signals (connect), then a red query vector lights its nearest neighbours (recall). A live readout shows documents, vectors, clusters, edges and loss | AI Brain, after "What it is" | Reduced motion: the finished graph, drawn once |
 | `BrainReveal`: the same window; inside, the brain answers a question (question types, sources light, answer writes with citations, an action waits for approval) | AI Brain, after "What it is" | Reduced motion: the finished exchange |
 | `ProcessTrack`: a sticky horizontal track with a counter and a progress rule | Services "How we work", AI Brain "How it works" | Below 1280px, under reduced motion, and in the prerender: the plain row of steps |
-| `Manifesto`: words light one by one | Home "What we believe", AI Brain "What it is" | Fully lit |
+| `Manifesto`: a double signal rule draws down the left margin as it scrolls | Home "What we believe", AI Brain "What it is" | Fully lit |
 
 ## 5. The intro ("Signal")
 
@@ -158,8 +158,8 @@ A stock-photography variant was built alongside and rejected. It is in the histo
   motion.
 - **⌘K / Ctrl K / `/`:** the command palette. It offers every page and section, the prices,
   copying the email address, calling us and replaying the intro.
-- **Decode:** eyebrows, indices and prices resolve out of mono glyphs when they scroll in. The real
-  text is in the HTML.
+- **Wipe:** eyebrows, indices and prices are uncovered by the mark's double rule sweeping left to right
+  when they scroll in (replaced the glyph-scramble Decode, 15 Dec 2026). The real text is in the HTML.
 - **Live details:** London time in the hero status line and the footer; local times on the market
   map; the footer's build stamp (`Build <sha> · <date>`, injected by `vite.config.js`).
 

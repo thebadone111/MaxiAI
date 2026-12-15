@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Reveal from './reveal.jsx';
-import { Decode } from './live.jsx';
+import { Wipe } from './live.jsx';
 
 /*
  * Layout primitives. Reveals live here, never in page files (as on
@@ -15,13 +15,12 @@ export function Section({ children, dark = false, className = '', id }) {
   );
 }
 
-/** Index number in DM Mono, decoded in on reveal: 01, 02… */
+/** Index number in DM Mono, wiped in on reveal: 01, 02… */
 export function Index({ n, className = '' }) {
   return (
-    <Decode
+    <Wipe
       text={String(n).padStart(2, '0')}
       className={`font-mono text-[11px] uppercase tracking-[0.22em] text-signal ${className}`}
-      duration={400}
     />
   );
 }
@@ -30,7 +29,7 @@ export function SectionHead({ eyebrow, title, lead, dark = false, align = 'left'
   return (
     <div className={`${align === 'center' ? 'mx-auto text-center' : ''} mb-12 max-w-[820px] md:mb-16`}>
       <Reveal variant="fade">
-        <Decode text={eyebrow} className="eyebrow" />
+        <Wipe text={eyebrow} className="eyebrow" />
       </Reveal>
       <Reveal variant="rule" as="hr" delay={100} className={`mb-8 mt-5 ${align === 'center' ? 'mx-auto' : ''}`} />
       <Reveal variant="up" delay={180}>
@@ -92,7 +91,7 @@ export function PriceTable({ rows, footnote }) {
             <h3 className="font-display text-[22px] font-semibold text-ink md:text-[26px]">{r.label}</h3>
           </div>
           <div className="md:col-span-3">
-            <Decode text={r.price} className="tabular font-mono text-[20px] text-signal md:text-[24px]" delay={i * 70} />
+            <Wipe text={r.price} className="tabular font-mono text-[20px] text-signal md:text-[24px]" delay={i * 70} />
           </div>
           <div className="md:col-span-5">
             <p className="font-prose text-[17px] leading-[1.65] text-ink-soft">{r.note}</p>
@@ -170,7 +169,7 @@ export function CTA({
             <div aria-hidden="true" className="cta-glow" />
             <div aria-hidden="true" className="cta-grid" />
             <div className="relative max-w-[700px]">
-              <Decode text={eyebrow} className="eyebrow" />
+              <Wipe text={eyebrow} className="eyebrow" />
               <Reveal variant="rule" as="hr" delay={150} className="mb-8 mt-5" />
               <h2 className="font-display text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-[1.08] text-paper md:text-[52px] md:leading-[1.05]">
                 {title}

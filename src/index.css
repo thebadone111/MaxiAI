@@ -360,13 +360,31 @@
 }
 .track-panel.is-active { opacity: 1; }
 
-/* Manifesto: words light one by one as the paragraph scrolls through. */
-.mf-word {
-  color: color-mix(in oklab, currentColor 28%, transparent);
-  transition: color 300ms ease;
+/* Rule wipe (src/elems/live.jsx): the mark's double rule sweeps across a
+   label and leaves the text behind it. Hidden only once .wipe-go is set, so
+   without JavaScript (or above the fold) the label is simply there. */
+.wipe { position: relative; display: inline-block; }
+.wipe-tx { display: inline-block; }
+.wipe-rr {
+  position: absolute; top: -3px; bottom: -3px; left: 100%; width: 7px; opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-signal) 0 2px, transparent 2px 5px, var(--color-signal) 5px 7px);
 }
-.mf-word.lit { color: inherit; }
-.mf-text { color: var(--color-paper); }
+.wipe-go .wipe-tx { animation: wipe-tx 700ms var(--ease-expo) both; animation-delay: var(--wipe-d, 0ms); }
+.wipe-go .wipe-rr { animation: wipe-rr 700ms var(--ease-expo) both; animation-delay: var(--wipe-d, 0ms); }
+@keyframes wipe-tx { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes wipe-rr { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+
+/* Manifesto margin rule (src/elems/scenes.jsx): a double signal rule draws
+   down the left edge as the paragraph scrolls through. --mf-p is 0..1. */
+.mf-text { color: var(--color-paper); position: relative; }
+.mf-rule::before, .mf-rule::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1.5px;
+  background: var(--color-signal); transform-origin: 50% 0;
+  transform: scaleY(var(--mf-p, 1));
+}
+.mf-rule::before { left: 0; }
+.mf-rule::after { left: 5px; }
 
 /* A visual panel fades in when it mounts after hydration. */
 .visual-swap { animation: visual-in 700ms var(--ease-reveal) both; }
@@ -422,6 +440,8 @@
     transform: none !important;
   }
   .hairline-draw, .hero-rule { transform: none !important; }
-  .mf-word { color: inherit !important; }
+  .mf-rule::before, .mf-rule::after { transform: none !important; }
+  .wipe-tx { clip-path: none !important; }
+  .wipe-rr { display: none; }
   .in-view .will-move { will-change: auto; }
 }

@@ -50,59 +50,35 @@ export function BuildStamp({ className = '' }) {
   );
 }
 
-const GLYPHS = '01<>/{}[]=+*#%&$ABCDEFGHJKLMNPQRSTUVWXYZ';
-
 /**
- * Decode — text that resolves left to right out of mono glyphs the first
- * time it scrolls into view. For eyebrows, tier numbers and prices: short
- * strings in DM Mono, where every glyph is the same width and nothing
- * shifts.
- *
- * The real text is in the HTML (prerendered, and for screen readers via a
- * visually hidden copy); the scramble is a decorative layer written straight
- * to a text node and is skipped entirely under reduced motion.
+ * Wipe: the logo's double red rule sweeps left to right across a short
+ * label the first time it scrolls into view, uncovering the text behind
+ * it. For eyebrows, card numbers and prices. The text is real,
+ * prerendered HTML the whole time; the motion is a CSS clip plus one
+ * decorative span (index.css), skipped under reduced motion or when the
+ * label is already on screen at load.
  */
-export function Decode({ text, className = '', duration = 650, delay = 0 }) {
-  const shown = useRef(null);
+export function Wipe({ text, className = '', delay = 0 }) {
+  const ref = useRef(null);
   const reduced = useReducedMotion();
   useEffect(() => {
-    const el = shown.current;
+    const el = ref.current;
     if (!el || reduced || reducedMotion() || typeof IntersectionObserver === 'undefined') return;
-    let raf = 0;
-    let timer = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      // Already on screen at load: leave it be — a reveal is a reward for
-      // scrolling, not a tax on arriving.
+      // Already on screen at load: leave it be.
       if (performance.now() < 600) return;
-      timer = setTimeout(() => {
-        const t0 = performance.now();
-        const step = (now) => {
-          const k = Math.min(1, (now - t0) / duration);
-          const settled = Math.floor(text.length * k);
-          let out = text.slice(0, settled);
-          for (let i = settled; i < text.length; i++) {
-            out += text[i] === ' ' ? ' ' : GLYPHS[(i * 7 + Math.floor(now / 40)) % GLYPHS.length];
-          }
-          el.textContent = out;
-          if (k < 1) raf = requestAnimationFrame(step);
-        };
-        raf = requestAnimationFrame(step);
-      }, delay);
+      el.style.setProperty('--wipe-d', `${delay}ms`);
+      el.classList.add('wipe-go');
     }, { rootMargin: '0px 0px -8% 0px' });
     io.observe(el);
-    return () => {
-      io.disconnect();
-      clearTimeout(timer);
-      cancelAnimationFrame(raf);
-      el.textContent = text;
-    };
-  }, [text, duration, delay, reduced]);
+    return () => io.disconnect();
+  }, [delay, reduced]);
   return (
-    <span className={className}>
-      <span className="sr-only">{text}</span>
-      <span ref={shown} aria-hidden="true">{text}</span>
+    <span ref={ref} className={`wipe ${className}`}>
+      <span className="wipe-tx">{text}</span>
+      <span className="wipe-rr" aria-hidden="true" />
     </span>
   );
 }
