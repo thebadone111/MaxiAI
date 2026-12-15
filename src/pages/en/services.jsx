@@ -69,7 +69,7 @@ function ServicesEn() {
             {
               label: 'A rebuilt homepage',
               price: '—',
-              note: 'We rebuild yours and send you the link. Nothing to sign.',
+              note: 'We redesign yours and send you the link. Nothing to sign.',
             },
             {
               label: 'Care plan',
@@ -114,7 +114,7 @@ function ServicesEn() {
         <SectionHead
           eyebrow="Before any of that"
           title="Instead of a pitch, we send you a better homepage."
-          lead="It takes an afternoon. You get a link to a working rebuild of your own front page, and an honest view of what the current one is costing you."
+          lead="It takes an afternoon. You get a link to a working redesign of your own front page, and an honest view of what the current one is costing you."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-[980px]">
@@ -136,7 +136,7 @@ function ServicesEn() {
         eyebrow="Begin"
         title="Tell us what breaks first when no one's watching."
         body="That's usually the right place to start. A short call, a written proposal, and a clear answer about whether we're a fit."
-        secondary={{ to: '/en/services#rebuild', label: 'or let us rebuild your homepage first' }}
+        secondary={{ to: '/en/services#rebuild', label: 'or let us redesign your homepage first' }}
       />
     </>
   );

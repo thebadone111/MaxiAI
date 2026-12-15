@@ -29,7 +29,7 @@ function useCommands(close) {
     { group: 'Navigate', label: 'Services', hint: 'Tier 01', run: go('/en/services') },
     { group: 'Navigate', label: 'Pricing', hint: `care ${price.care}/mo · retainer ${price.retainer}/mo`, run: go('/en/services#pricing'), keywords: 'price cost charge rates money' },
     { group: 'Navigate', label: 'How we work', hint: 'Services', run: go('/en/services#how-we-work'), keywords: 'process' },
-    { group: 'Navigate', label: 'Rebuild my homepage', hint: 'Step zero', run: go('/en/services#rebuild'), keywords: 'free website demo' },
+    { group: 'Navigate', label: 'Redesign my homepage', hint: 'Step zero', run: go('/en/services#rebuild'), keywords: 'free website demo rebuild' },
     { group: 'Navigate', label: 'AI Brain', hint: 'Tier 02', run: go('/en/ai-brain'), keywords: 'ai brain knowledge assistant agent automation llm' },
     { group: 'Navigate', label: 'How the AI brain works', hint: 'Tier 02', run: go('/en/ai-brain#how-it-works'), keywords: 'ai brain integration connect' },
     { group: 'Navigate', label: 'About', hint: 'London · 2024', run: go('/en/about-us'), keywords: 'founders team' },
