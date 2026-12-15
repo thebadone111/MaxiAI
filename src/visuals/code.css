@@ -18,37 +18,40 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border-radius: 2px;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  margin: 0;
+  /* Drawn on the page itself: ink on paper by default, paper on ink in a
+     dark band. --line is the stroke colour, --ground fills node boxes so
+     wires stop at their edges. */
+  --line: var(--color-ink);
+  --ground: var(--color-paper);
+  --text: var(--color-ink);
+  --sub: var(--color-ink-mid);
+  color: var(--text);
   font-family: var(--font-mono);
-  box-shadow: 0 40px 80px -40px rgb(28 26 46 / 0.55);
 }
 .code-panel.on-dark {
-  background: var(--color-ink-2);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-paper) 9%, transparent);
+  --line: var(--color-paper);
+  --ground: var(--color-ink);
+  --text: var(--color-paper);
+  --sub: var(--color-mist);
 }
-.code-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 12px 16px;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 10%, transparent);
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-mist);
+.code-figcap {
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in oklab, var(--line) 14%, transparent);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sub);
 }
-.code-strip .pulse-dot { width: 6px; height: 6px; }
 
 .code-svg { display: block; width: 100%; height: 100%; }
-.code-dot { fill: color-mix(in oklab, var(--color-paper) 13%, transparent); }
-.code-grid { fill: none; stroke: color-mix(in oklab, var(--color-paper) 6%, transparent); stroke-width: 1; }
+.code-panel .code-svg { flex: 1 1 0; min-height: 0; height: auto; }
+.code-dot { fill: color-mix(in oklab, var(--line) 13%, transparent); }
+.code-grid { fill: none; stroke: color-mix(in oklab, var(--line) 6%, transparent); stroke-width: 1; }
 
 .code-wire {
   fill: none;
-  stroke: color-mix(in oklab, var(--color-paper) 32%, transparent);
+  stroke: color-mix(in oklab, var(--line) 32%, transparent);
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--s, 0)) * 2.5, 1));
@@ -58,30 +61,29 @@
   opacity: clamp(0, (var(--p) - var(--s, 0)) * 4, 1);
 }
 .code-node rect {
-  fill: var(--color-ink);
-  stroke: color-mix(in oklab, var(--color-paper) 34%, transparent);
+  fill: var(--ground);
+  stroke: color-mix(in oklab, var(--line) 34%, transparent);
   stroke-width: 1;
 }
-.on-dark .code-node rect { fill: var(--color-ink-2); }
 .code-node rect.hot { stroke: var(--color-signal); }
 .code-node-label {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.08em;
-  fill: var(--color-paper);
+  fill: var(--text);
 }
 .code-node-sub {
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.06em;
-  fill: var(--color-mist);
+  fill: var(--sub);
 }
 .code-caption {
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  fill: var(--color-mist);
+  fill: var(--sub);
 }
 
 /* Packets travel the wires once they are drawn. */
@@ -96,7 +98,7 @@
   to { offset-distance: 100%; }
 }
 
-.code-city { fill: var(--color-paper); }
+.code-city { fill: var(--text); }
 .code-city.hq { fill: var(--color-signal); }
 .code-ping {
   fill: none;
@@ -119,12 +121,12 @@
 .code-metrics {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 1px solid color-mix(in oklab, var(--color-paper) 10%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--line) 10%, transparent);
 }
 .code-metrics > div {
   padding: 14px 16px;
-  border-right: 1px solid color-mix(in oklab, var(--color-paper) 10%, transparent);
-  border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 10%, transparent);
+  border-right: 1px solid color-mix(in oklab, var(--line) 10%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 10%, transparent);
 }
 .code-metrics > div:nth-child(2n) { border-right: 0; }
 .code-metrics > div:nth-last-child(-n + 2) { border-bottom: 0; }
@@ -133,12 +135,12 @@
   font-size: 9px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-mist);
+  color: var(--sub);
 }
 .code-metrics dd {
   margin-top: 6px;
   font-size: 15px;
-  color: var(--color-paper);
+  color: var(--text);
 }
 
 /* ─── The editor that opens ─────────────────────────────────────────── */

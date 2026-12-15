@@ -10,9 +10,10 @@ import './code.css';
  * HTML (the drawn-on-scroll state defaults to finished: --p is 1 until
  * JavaScript takes over).
  *
- * Every panel is the same object: an ink instrument with a mono header
- * strip and a live dot. Signal red is used for one thing per panel — the
- * live element — to keep it rationed.
+ * Every diagram is drawn straight onto the page it sits on, in ink on
+ * paper or paper on ink, with a plain caption beneath: no window, title
+ * strip or status dot. Signal red is used for one thing per diagram, the
+ * live element, to keep it rationed.
  */
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -25,17 +26,12 @@ function useDraw(from = 0.08, len = 0.42) {
   }, { rest: 1 });
 }
 
-export function Panel({ label, status = 'live', live = true, children, className = '', dark = false }) {
+export function Panel({ label, children, className = '', dark = false }) {
   return (
-    <div className={`code-panel ${dark ? 'on-dark' : ''} ${className}`}>
-      <div className="code-strip">
-        <span>{label}</span>
-        <span className="inline-flex items-center gap-2">
-          {live && <span className="pulse-dot" />} {status}
-        </span>
-      </div>
-      <div className="relative min-h-0 flex-1">{children}</div>
-    </div>
+    <figure className={`code-panel ${dark ? 'on-dark' : ''} ${className}`}>
+      <div className="relative flex min-h-0 flex-1 flex-col">{children}</div>
+      {label && <figcaption className="code-figcap">{label}</figcaption>}
+    </figure>
   );
 }
 
@@ -78,7 +74,7 @@ export function LiveSystem() {
     ['M290 270 C290 300 200 300 200 326', 0.45],
   ];
   return (
-    <Panel label="example / client system" status="example" live={false} className={`code-hero ${arrived ? 'is-in' : ''}`}>
+    <Panel label="Example client system" className={`code-hero ${arrived ? 'is-in' : ''}`}>
       <svg viewBox={`0 0 ${W} 360`} className="code-svg" aria-hidden="true">
         <defs>
           <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -110,7 +106,7 @@ export function Topology({ dark }) {
   const ref = useDraw();
   return (
     <div ref={ref} className="absolute inset-0">
-      <Panel label="infrastructure / topology" status="monitored" dark={dark} className="h-full">
+      <Panel label="How a client's infrastructure fits together" dark={dark} className="h-full">
         <svg viewBox="0 0 400 440" className="code-svg" aria-hidden="true">
           <Wire d="M200 60 L200 130" s={0} />
           <Wire d="M200 164 C200 200 90 190 90 230" s={0.12} pulse dur={2.6} />
@@ -185,7 +181,7 @@ export function MarketMap({ dark }) {
   };
   return (
     <div ref={ref} className="absolute inset-0">
-      <Panel label="clients / four markets" status="in hours" dark={dark} className="h-full">
+      <Panel label="Our four markets, in local time" dark={dark} className="h-full">
         <svg viewBox="0 0 400 440" className="code-svg" aria-hidden="true">
           <defs>
             <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -224,8 +220,7 @@ export function BrainMap({ dark, hero = false }) {
   return (
     <div ref={hero ? undefined : ref} className="absolute inset-0">
       <Panel
-        label="example / company brain"
-        status="learning"
+        label="Example company brain"
         dark={dark}
         className={`h-full ${hero ? `code-hero ${arrived ? 'is-in' : ''}` : ''}`}
       >
