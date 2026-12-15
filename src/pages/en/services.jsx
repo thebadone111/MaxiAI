@@ -113,7 +113,7 @@ function ServicesEn() {
         <Split visual="services">
         <SectionHead
           eyebrow="Before any of that"
-          title="Instead of a pitch, we rebuild your homepage and send it to you."
+          title="Instead of a pitch, we send you a better homepage."
           lead="It takes an afternoon. You get a link to a working rebuild of your own front page, and an honest view of what the current one is costing you."
         />
 
