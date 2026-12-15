@@ -99,7 +99,7 @@ function ServicesEn() {
       <ProcessTrack
         id="how-we-work"
         eyebrow="How we work"
-        title="Built properly from day one, so there's nothing to pay back later."
+        title="The cheapest rebuild is the one you never need."
         lead="We don't have a discovery phase, a sprint zero, or a Notion template. We have a small number of careful people who do this for a living."
         items={[
           { title: 'Conversation', body: 'A proper conversation about what your business needs. Thirty minutes is usually enough to know whether we should keep talking.' },
