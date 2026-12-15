@@ -1,0 +1,10 @@
+<!doctype html><html><head><style>
+@font-face{font-family:B;src:url(besley-latin-wght-normal.woff2);font-weight:400 900}
+html,body{margin:0;background:transparent}
+#c{display:flex;align-items:center;justify-content:center}
+.lk{display:flex;align-items:center;gap:calc(var(--s)*.42);font-family:B}
+.lk img{height:var(--s)}.lk i{width:2px;align-self:stretch;margin-block:calc(var(--s)*-.12);background:currentColor;opacity:.6}
+.lk span{font-size:calc(var(--s)*.86);font-weight:400;letter-spacing:-.01em;line-height:1}
+</style></head><body><div id="c"><div class="lk"><img id="m"><i></i><span>Maxi</span></div></div>
+<script>const q=new URLSearchParams(location.search);const c=document.getElementById('c');c.style.width=q.get('w')+'px';c.style.height=q.get('h')+'px';
+if(q.get('bg'))c.style.background=q.get('bg');c.style.color=q.get('fg');document.querySelector('.lk').style.setProperty('--s',q.get('s')+'px');document.getElementById('m').src=q.get('mk');</script></body></html>

@@ -31,7 +31,7 @@ export function Mark({ className = '', tone = 'ink', title, rulesClassName = '',
 }
 
 /**
- * The lockup, as in maxi-lockup.png: mark, a hairline, then "Maxi" set live
+ * The lockup, as in maxi-lockup.png (re-exported in Besley, 15 Dec 2026): mark, a hairline, then "Maxi" set live
  * in Besley (the site's display face). Live
  * text rather than the PNG, so it is crisp at every size and recolours with
  * its context.

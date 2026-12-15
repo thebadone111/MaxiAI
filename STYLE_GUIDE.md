@@ -46,7 +46,7 @@ All four are **self-hosted** through `@fontsource` ([`src/fonts.js`](src/fonts.j
 makes no request to any Google host. Besley and Epilogue (above the fold) are preloaded.
 
 `<em>` inside a heading keeps the heading's face, weight and colour and gets the mark's double rule under it (a double underline in signal red). Use it once per page at most, in the hero; section heads, cards and CTAs carry none. The wordmark "Maxi" is live
-Besley, weight 400. (Moved from Fraunces on 15 Dec 2026; the PNG lockups still show the old face until they are re-exported.)
+Besley, weight 400. (Moved from Fraunces on 15 Dec 2026. The PNG lockups in public/ were re-exported in Besley on paper white the same day; the renderer is tools/brand/lockup.html.)
 
 ## 3. The mark
 
