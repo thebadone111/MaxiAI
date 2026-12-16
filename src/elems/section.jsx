@@ -25,21 +25,30 @@ export function Index({ n, className = '' }) {
   );
 }
 
-export function SectionHead({ eyebrow, title, lead, dark = false, align = 'left', children }) {
+/**
+ * Section head. The eyebrow is optional (used on about half the sections);
+ * size="xl" sets the headline full width and large.
+ */
+export function SectionHead({ eyebrow, title, lead, dark = false, align = 'left', size, children }) {
+  const big = size === 'xl';
   return (
-    <div className={`${align === 'center' ? 'mx-auto text-center' : ''} mb-12 max-w-[820px] md:mb-16`}>
-      <Reveal variant="fade">
-        <Wipe text={eyebrow} className="eyebrow" />
-      </Reveal>
-      <Reveal variant="rule" as="hr" delay={100} className={`mb-8 mt-5 ${align === 'center' ? 'mx-auto' : ''}`} />
+    <div className={`${align === 'center' ? 'mx-auto text-center' : ''} mb-12 ${big ? 'max-w-none' : 'max-w-[820px]'} md:mb-16`}>
+      {eyebrow && (
+        <>
+          <Reveal variant="fade">
+            <Wipe text={eyebrow} className="eyebrow" />
+          </Reveal>
+          <Reveal variant="rule" as="hr" delay={100} className={`mb-8 mt-5 ${align === 'center' ? 'mx-auto' : ''}`} />
+        </>
+      )}
       <Reveal variant="up" delay={180}>
-        <h2 className={`font-display text-[clamp(1.875rem,8.5vw,2.25rem)] font-normal leading-[1.08] md:text-[56px] md:leading-[1.05] ${dark ? 'text-paper' : 'text-ink'}`}>
+        <h2 className={`font-display font-normal ${big ? 'text-[clamp(2.25rem,10vw,2.75rem)] leading-[1.02] md:text-[96px] md:leading-[0.98] md:tracking-[-0.015em]' : 'text-[clamp(1.875rem,8.5vw,2.25rem)] leading-[1.08] md:text-[56px] md:leading-[1.05]'} ${dark ? 'text-paper' : 'text-ink'}`}>
           {title}
         </h2>
       </Reveal>
       {lead && (
         <Reveal variant="up" delay={300}>
-          <p className={`mt-6 font-prose text-[18px] leading-[1.65] md:mt-8 md:text-[21px] ${dark ? 'text-paper/90' : 'text-ink-soft'}`}>
+          <p className={`mt-6 max-w-[820px] font-prose text-[18px] leading-[1.65] md:mt-8 md:text-[21px] ${dark ? 'text-paper/90' : 'text-ink-soft'}`}>
             {lead}
           </p>
         </Reveal>
@@ -56,8 +65,7 @@ export function FeatureGrid({ items, columns = 3, dark = false }) {
       {items.map((it, i) => (
         <div key={i} className={`${dark ? 'bg-ink' : 'bg-paper'} lift group relative p-7 md:p-10`}>
           <Reveal variant="up" delay={i * 90}>
-            <Index n={i + 1} />
-            <h3 className={`mb-4 mt-6 font-display text-[22px] font-semibold md:text-[26px] ${dark ? 'text-paper' : 'text-ink'}`}>
+            <h3 className={`mb-4 font-display text-[22px] font-semibold md:text-[26px] ${dark ? 'text-paper' : 'text-ink'}`}>
               {it.title}
             </h3>
             <p className={`font-prose text-[17px] leading-[1.65] ${dark ? 'text-paper/90' : 'text-ink-soft'}`}>
@@ -118,8 +126,7 @@ export function TwoColumnList({ columns }) {
       {columns.map((col, i) => (
         <div key={i} className="bg-paper p-7 md:p-12">
           <Reveal variant="up" delay={i * 110}>
-            <Index n={i + 1} />
-            <h3 className="mb-6 mt-6 font-display text-[24px] font-semibold text-ink">{col.title}</h3>
+            <h3 className="mb-6 font-display text-[24px] font-semibold text-ink">{col.title}</h3>
             <ul className="space-y-3">
               {col.items.map((item, j) => (
                 <li key={j} className="flex gap-3 font-prose text-[17px] leading-[1.6] text-ink-soft">
@@ -144,8 +151,7 @@ export function RuledPoints({ items, columns = 2, size = 'md' }) {
     <div className={`grid grid-cols-1 gap-12 ${columns === 2 ? 'md:grid-cols-2' : ''}`}>
       {items.map((p, i) => (
         <Reveal key={i} variant="up" delay={(i % columns) * 100} className="border-t border-stone pt-8">
-          {p.title && <Index n={i + 1} />}
-          {p.title && <h3 className="mb-3 mt-4 font-display text-[26px] font-semibold">{p.title}</h3>}
+          {p.title && <h3 className="mb-3 font-display text-[26px] font-semibold">{p.title}</h3>}
           <p className={`font-prose leading-relaxed text-ink-soft ${size === 'lg' ? 'text-[18px]' : 'text-[17px]'}`}>{p.body}</p>
         </Reveal>
       ))}

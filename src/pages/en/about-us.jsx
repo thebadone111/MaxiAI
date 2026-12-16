@@ -1,8 +1,8 @@
 import Hero from '../../elems/hero.jsx';
 import Reveal from '../../elems/reveal.jsx';
 import PageMeta from '../../elems/pagemeta.jsx';
-import { Section, SectionHead, CTA, Index } from '../../elems/section.jsx';
-import { Split } from '../../visuals/Visual.jsx';
+import { Section, SectionHead, CTA } from '../../elems/section.jsx';
+import { MarketMapWide } from '../../visuals/code.jsx';
 import { markets, marketsShort } from '../../data/site.js';
 
 function AboutUsEn() {
@@ -23,7 +23,6 @@ function AboutUsEn() {
 
       <Section>
         <SectionHead
-          eyebrow="The Founders"
           title="Two complementary halves of one practice."
         />
 
@@ -52,30 +51,17 @@ function AboutUsEn() {
         </div>
       </Section>
 
-      <Section dark>
-        <Split visual="about" dark>
+      <Section>
         <SectionHead
-          dark
           eyebrow="Where we work"
           title="London-based. Useful in four markets."
           lead="The studio is registered and run from London, and our work has never been confined to it. Our long-running clients sit across the United Kingdom, Sweden, Malta and Hong Kong, markets where the appetite for careful, technical work is consistently underserved."
         />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
-          {markets.map((m, i) => (
-            <Reveal key={m.country} variant="up" delay={i * 120} className="bg-ink p-7 md:p-10 lift">
-              <Index n={i + 1} />
-              <h3 className="font-display font-semibold text-[28px] mt-6 text-paper">{m.country}</h3>
-              <p className="font-prose text-[17px] text-paper leading-relaxed mt-4">{m.note}</p>
-            </Reveal>
-          ))}
-        </div>
-        </Split>
+        <MarketMapWide markets={markets} />
       </Section>
 
       <Section>
         <SectionHead
-          eyebrow="Operating principles"
           title="What we're willing to be known for."
         />
 
@@ -87,8 +73,7 @@ function AboutUsEn() {
             { n: '04', title: 'Discretion is part of the work', body: "We work with founders, financial firms and creators whose audiences number in the millions. We don't talk about it unless they ask us to." },
           ].map((p, i) => (
             <Reveal key={p.n} variant="up" delay={i * 100} className="border-t border-stone pt-8">
-              <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-signal">{p.n}</span>
-              <h3 className="font-display font-semibold text-[26px] mt-4 mb-3">{p.title}</h3>
+              <h3 className="font-display font-semibold text-[26px] mb-3">{p.title}</h3>
               <p className="font-prose text-[18px] text-ink-soft leading-relaxed">{p.body}</p>
             </Reveal>
           ))}

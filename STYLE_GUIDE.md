@@ -97,7 +97,7 @@ intro's exit: eyebrow 0 → rule 80 → h1 120 → lead 320 → actions 560 → 
 | `HomeReveal`: a window at 42% of the screen opens to full bleed; the content counter-scales | Home, after "Two disciplines" | Reduced motion: fully open |
 | `NeuralScene` ([`src/visuals/neural.jsx`](src/visuals/neural.jsx)): a 2D-canvas network over 640vh, following an eased copy of the scroll (it glides, never jumps) through four overlapping beats. Documents stream in as vectors (ingest), drift into labelled clusters while a loss curve falls (embed), wire into a knowledge graph with travelling signals (connect), then a red query vector lights its nearest neighbours (recall). A live readout shows documents, vectors, clusters, edges and loss | AI Brain, after "What it is" | Reduced motion: the finished graph, drawn once |
 | `BrainReveal`: the same window; inside, the brain answers a question (question types, sources light, answer writes with citations, an action waits for approval) | AI Brain, after "What it is" | Reduced motion: the finished exchange |
-| `ProcessTrack`: a sticky horizontal track with a counter and a progress rule | Services "How we work", AI Brain "How it works" | Below 1280px, under reduced motion, and in the prerender: the plain row of steps |
+| `ProcessTrack`: a sticky horizontal track with a progress rule; each step is marked with how long it takes (`when`), never a number | Services "How we work", AI Brain "How it works" | Below 1280px, under reduced motion, and in the prerender: the plain row of steps |
 | `Manifesto`: a double signal rule draws down the left margin as it scrolls | Home "What we believe", AI Brain "What it is" | Fully lit |
 
 ## 5. The intro ("Signal")
@@ -158,7 +158,7 @@ A stock-photography variant was built alongside and rejected. It is in the histo
   motion.
 - **⌘K / Ctrl K / `/`:** the command palette. It offers every page and section, the prices,
   copying the email address, calling us and replaying the intro.
-- **Wipe:** eyebrows, indices and prices are uncovered by the mark's double rule sweeping left to right
+- **Wipe:** eyebrows and prices are uncovered by the mark's double rule sweeping left to right
   when they scroll in (replaced the glyph-scramble Decode, 15 Dec 2026). The real text is in the HTML.
 - **Live details:** London time in the hero status line and the footer; local times on the market
   map; the footer's build stamp (`Build <sha> · <date>`, injected by `vite.config.js`).
@@ -205,3 +205,9 @@ A stock-photography variant was built alongside and rejected. It is in the histo
 - Turn effects that subscribe on mount into their own component when they appear only after
   hydration (see `Track` vs `ProcessTrack`). `useScrollProgress` binds to the element that
   exists at mount.
+
+## Layout rules (16 Dec 2026)
+
+- **No sequence numbers.** Steps say how long they take (`when` on each item); cards carry no "01" or "Tier 01". This also keeps the site clear of the "numbered steps" AI tell.
+- **Section heads vary.** The eyebrow on `SectionHead` is optional and is left off about half the sections. `size="xl"` sets a full-width, large headline (Home, "Two disciplines"). Pricing on Services puts its head in a narrow sticky left column beside the table.
+- **About's map is the section.** `MarketMapWide` draws the four markets full width on the page, with each note beside its city. On phones the map is hidden and the notes follow as a ruled list.

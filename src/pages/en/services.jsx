@@ -12,7 +12,7 @@ function ServicesEn() {
       <PageMeta route="/en/services" />
 
       <Hero
-        eyebrow="Tier 01 · Services"
+        eyebrow="Services"
         title={<>The <em>tech department</em> your business already has. It just doesn't know it yet.</>}
         lead="Web, security, infrastructure and bespoke development under one roof, run by the people who write the code. A retainer relationship engineered to outlast the people who set it up."
         actions={{
@@ -58,42 +58,46 @@ function ServicesEn() {
 
       {/* Pricing — the single most important block on the site */}
       <Section id="pricing">
-        <SectionHead
-          eyebrow="What it costs"
-          title="Published, because you shouldn't have to ask."
-          lead="Most studios make you sit through a call to find out whether you can afford them. We'd rather you knew now."
-        />
-
-        <PriceTable
-          rows={[
-            {
-              label: 'A rebuilt homepage',
-              price: '—',
-              note: 'We redesign yours and send you the link. Nothing to sign.',
-            },
-            {
-              label: 'Care plan',
-              price: `${price.care}/month`,
-              note: `A one-page site: hosting, domains, backups and small changes. ${price.careAnnual} a year if you'd rather pay annually.`,
-            },
-            {
-              label: 'Care plan · multi-page',
-              price: `${price.careMulti}/month`,
-              note: 'More than one page, same arrangement.',
-            },
-            {
-              label: 'Retainer',
-              price: `from ${price.retainer}/month`,
-              note: 'Your dedicated engineer, ongoing.',
-            },
-            {
-              label: 'Project work',
-              price: `from ${price.project}`,
-              note: 'Bookings, payments, logins, integrations. Quoted in writing before anything starts.',
-            },
-          ]}
-          footnote={`No hourly billing surprises. No minimum term on monthly plans. ${VAT_NOTE}`}
-        />
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            <SectionHead
+              title="Published, because you shouldn't have to ask."
+              lead="Most studios make you sit through a call to find out whether you can afford them. We'd rather you knew now."
+            />
+          </div>
+          <div className="lg:col-span-8">
+            <PriceTable
+              rows={[
+                {
+                  label: 'A rebuilt homepage',
+                  price: '—',
+                  note: 'We redesign yours and send you the link. Nothing to sign.',
+                },
+                {
+                  label: 'Care plan',
+                  price: `${price.care}/month`,
+                  note: `A one-page site: hosting, domains, backups and small changes. ${price.careAnnual} a year if you'd rather pay annually.`,
+                },
+                {
+                  label: 'Care plan · multi-page',
+                  price: `${price.careMulti}/month`,
+                  note: 'More than one page, same arrangement.',
+                },
+                {
+                  label: 'Retainer',
+                  price: `from ${price.retainer}/month`,
+                  note: 'Your dedicated engineer, ongoing.',
+                },
+                {
+                  label: 'Project work',
+                  price: `from ${price.project}`,
+                  note: 'Bookings, payments, logins, integrations. Quoted in writing before anything starts.',
+                },
+              ]}
+              footnote={`No hourly billing surprises. No minimum term on monthly plans. ${VAT_NOTE}`}
+            />
+          </div>
+        </div>
       </Section>
 
       <ProcessTrack
@@ -102,9 +106,9 @@ function ServicesEn() {
         title="The cheapest rebuild is the one you never need."
         lead="We don't have a discovery phase, a sprint zero, or a Notion template. We have a small number of careful people who do this for a living."
         items={[
-          { title: 'Conversation', body: 'A proper conversation about what your business needs. Thirty minutes is usually enough to know whether we should keep talking.' },
-          { title: 'Proposal', body: "A short written proposal: scope, price, who's doing the work, and what the first three months look like. No surprises." },
-          { title: 'Build & hold', body: 'We build the thing, then we hold it in the background while you get on with the rest of your business. That holding pattern is where most of the value lives.' },
+          { when: '30 minutes', title: 'Conversation', body: 'A proper conversation about what your business needs. Thirty minutes is usually enough to know whether we should keep talking.' },
+          { when: 'Within a week', title: 'Proposal', body: "A short written proposal: scope, price, who's doing the work, and what the first three months look like. No surprises." },
+          { when: 'For years', title: 'Build & hold', body: 'We build the thing, then we hold it in the background while you get on with the rest of your business. That holding pattern is where most of the value lives.' },
         ]}
       />
 
@@ -112,7 +116,6 @@ function ServicesEn() {
       <Section id="rebuild">
         <Split visual="services">
         <SectionHead
-          eyebrow="Before any of that"
           title="Instead of a pitch, we send you a better homepage."
           lead="It takes an afternoon. You get a link to a working redesign of your own front page, and an honest view of what the current one is costing you."
         />

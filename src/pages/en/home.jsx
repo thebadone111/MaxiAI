@@ -1,7 +1,7 @@
 import Hero from '../../elems/hero.jsx';
 import Reveal from '../../elems/reveal.jsx';
 import PageMeta from '../../elems/pagemeta.jsx';
-import { Section, SectionHead, FeatureGrid, CTA, Index } from '../../elems/section.jsx';
+import { Section, SectionHead, FeatureGrid, CTA } from '../../elems/section.jsx';
 import { HomeReveal, Manifesto } from '../../elems/scenes.jsx';
 import { Link } from 'react-router-dom';
 import { price, marketsShort } from '../../data/site.js';
@@ -29,15 +29,14 @@ function HomeEn() {
       {/* Two-tier overview */}
       <Section>
         <SectionHead
-          eyebrow="The Practice"
+          size="xl"
           title="Two disciplines, one workshop."
           lead="We run a small studio that does one thing well in two registers: dependable infrastructure for established businesses, and a private AI brain that turns everything a business knows into something it can use."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-stone border border-stone">
           <Reveal variant="up" className="bg-paper p-7 md:p-12 lift">
-            <Index n="Tier 01" />
-            <h3 className="font-display font-semibold text-[26px] md:text-[32px] mt-6 mb-5 leading-tight">
+            <h3 className="font-display font-semibold text-[26px] md:text-[32px] mb-5 leading-tight">
               Your on-demand tech department.
             </h3>
             <p className="font-prose text-[17px] md:text-[18px] text-ink-soft leading-relaxed mb-8">
@@ -49,8 +48,7 @@ function HomeEn() {
           </Reveal>
 
           <Reveal variant="up" delay={150} className="bg-paper p-7 md:p-12 lift">
-            <Index n="Tier 02" />
-            <h3 className="font-display font-semibold text-[26px] md:text-[32px] mt-6 mb-5 leading-tight">
+            <h3 className="font-display font-semibold text-[26px] md:text-[32px] mb-5 leading-tight">
               Your company's own AI brain.
             </h3>
             <p className="font-prose text-[17px] md:text-[18px] text-ink-soft leading-relaxed mb-8">

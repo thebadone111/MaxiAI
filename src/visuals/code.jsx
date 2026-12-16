@@ -491,3 +491,68 @@ export function EditorReveal({ register }) {
     </div>
   );
 }
+
+/* ─── About: the map is the section ─────────────────────────
+   Full width, drawn straight on the page; each market's note sits beside
+   its city, so no separate cards repeat what the map shows. */
+const W = 1000, H = 460;
+const wx = (lon) => 330 + ((lon + 10) / 135) * 560;
+const wy = (lat) => 410 - ((lat - 15) / 50) * 330;
+// Where each note sits relative to its city, chosen so no note crosses a
+// route: side, and a vertical nudge in px from the city's centre line.
+const NOTE_POS = {
+  LDN: { side: 'left', dy: 4 },
+  STO: { side: 'left', dy: -58 },
+  MLA: { side: 'right', dy: -14 },
+  HKG: { side: 'left', dy: -14 },
+};
+function CityNote({ c, note, country }) {
+  const time = useClock(c.tz);
+  const x = (wx(c.lon) / W) * 100, y = (wy(c.lat) / H) * 100;
+  const { side, dy } = NOTE_POS[c.code];
+  const left = side === 'left';
+  return (
+    <div
+      className="absolute hidden w-[min(30%,300px)] md:block"
+      style={left ? { right: `${100 - x + 2}%`, top: `${y}%`, transform: `translateY(${dy}px)`, textAlign: 'right' } : { left: `${x + 2}%`, top: `${y}%`, transform: `translateY(${dy}px)` }}
+    >
+      <p className="m-0 font-display text-[22px] font-semibold leading-tight text-ink">
+        {country} <span className="tabular ml-1 font-mono text-[13px] font-normal text-ink-mid">{c.name} {time}</span>
+      </p>
+      <p className="m-0 mt-1 font-prose text-[16px] leading-snug text-ink-soft">{note}</p>
+    </div>
+  );
+}
+export function MarketMapWide({ markets }) {
+  const ref = useDraw();
+  const [ldn, ...rest] = CITIES;
+  const arc = (b) => {
+    const x1 = wx(ldn.lon), y1 = wy(ldn.lat), x2 = wx(b.lon), y2 = wy(b.lat);
+    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.22 - 30;
+    return `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
+  };
+  return (
+    <div>
+    <div ref={ref} className="code-panel relative hidden w-full md:block" style={{ aspectRatio: `${W} / ${H}` }}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
+        {rest.map((c, i) => <Wire key={c.code} d={arc(c)} s={0.1 + i * 0.12} pulse dur={2.4 + i * 0.5} delay={i * 0.5} />)}
+        {CITIES.map((c, i) => (
+          <g key={c.code} className="code-node" style={{ '--s': i === 0 ? 0 : 0.25 + i * 0.12 }}>
+            <circle cx={wx(c.lon)} cy={wy(c.lat)} r={c.hq ? 6 : 4.5} className={c.hq ? 'code-city hq' : 'code-city'} />
+          </g>
+        ))}
+      </svg>
+      {CITIES.map((c, i) => <CityNote key={c.code} c={c} country={markets[i].country} note={markets[i].note} />)}
+    </div>
+      {/* Phones: too narrow for notes beside the cities, so they follow as a list. */}
+      <dl className="m-0 border-t border-stone md:hidden">
+        {markets.map((m) => (
+          <div key={m.country} className="border-b border-stone py-4">
+            <dt className="font-display text-[20px] font-semibold text-ink">{m.country}</dt>
+            <dd className="m-0 mt-1 font-prose text-[16px] leading-snug text-ink-soft">{m.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

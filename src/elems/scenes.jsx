@@ -89,7 +89,7 @@ export function BrainReveal() {
 /* ─── The process track ─────────────────────────────────────────────────
  *
  * After Minifinans' ProcessTrack. The steps on a horizontal track that the
- * vertical scroll drives, with a progress rule and a counter on screen
+ * vertical scroll drives, with a progress rule on screen
  * throughout. Short — about half a viewport per step.
  *
  * Below 1280px, under reduced motion, and in the prerender, it is the plain
@@ -101,7 +101,7 @@ function Steps({ items, dark }) {
       {items.map((s, i) => (
         <div key={s.title} className={`${dark ? 'bg-ink' : 'bg-paper'} lift p-7 md:p-10`}>
           <Reveal variant="up" delay={i * 110}>
-            <span className="font-mono text-[28px] font-light text-signal">{String(i + 1).padStart(2, '0')}</span>
+            {s.when && <span className="font-ui text-[15px] font-medium text-signal">{s.when}</span>}
             <h3 className={`mb-4 mt-6 font-display text-[24px] font-semibold ${dark ? 'text-paper' : 'text-ink'}`}>{s.title}</h3>
             <p className={`font-prose text-[17px] leading-relaxed ${dark ? 'text-paper/90' : 'text-ink-soft'}`}>{s.body}</p>
           </Reveal>
@@ -114,7 +114,6 @@ function Steps({ items, dark }) {
 function Track({ items, eyebrow, title, lead }) {
   const track = useRef(null);
   const bar = useRef(null);
-  const counter = useRef(null);
   const distance = useRef(0);
   const active = useRef(-1);
   const panels = useRef([]);
@@ -128,7 +127,6 @@ function Track({ items, eyebrow, title, lead }) {
     if (i === active.current) return;
     panels.current[active.current]?.classList.remove('is-active');
     panels.current[i]?.classList.add('is-active');
-    counter.current.textContent = String(i + 1).padStart(2, '0');
     active.current = i;
   }, {
     span: true,
@@ -150,10 +148,6 @@ function Track({ items, eyebrow, title, lead }) {
               <h2 className="font-display text-[56px] font-normal leading-[1.05] text-paper">{title}</h2>
               {lead && <p className="mt-6 max-w-[620px] font-prose text-[19px] leading-[1.65] text-paper/85">{lead}</p>}
             </div>
-            <p className="tabular m-0 font-mono text-[52px] font-light leading-none text-signal">
-              <span ref={counter}>01</span>
-              <span className="text-paper/30"> / {String(n).padStart(2, '0')}</span>
-            </p>
           </div>
         </div>
 
@@ -169,9 +163,7 @@ function Track({ items, eyebrow, title, lead }) {
               className="track-panel flex w-[46vw] max-w-[680px] shrink-0 flex-col pr-[6vw]"
             >
               <div className="h-px w-full bg-paper/25" aria-hidden="true" />
-              <span className="tabular mt-6 block font-mono text-[28px] font-light text-signal" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
+              {step.when && <span className="mt-6 block font-ui text-[17px] font-medium text-signal">{step.when}</span>}
               <h3 className="mt-4 font-display text-[30px] font-semibold text-paper">{step.title}</h3>
               <p className="mt-4 max-w-[42ch] font-prose text-[17px] leading-relaxed text-paper/85">{step.body}</p>
             </li>

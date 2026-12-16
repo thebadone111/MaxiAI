@@ -1,7 +1,7 @@
 import Hero from '../../elems/hero.jsx';
 import Reveal from '../../elems/reveal.jsx';
 import PageMeta from '../../elems/pagemeta.jsx';
-import { Section, SectionHead, FeatureGrid, RuledPoints, CTA, Index } from '../../elems/section.jsx';
+import { Section, SectionHead, FeatureGrid, RuledPoints, CTA } from '../../elems/section.jsx';
 import { BrainReveal, Manifesto, NeuralScene, ProcessTrack } from '../../elems/scenes.jsx';
 
 /*
@@ -15,18 +15,22 @@ import { BrainReveal, Manifesto, NeuralScene, ProcessTrack } from '../../elems/s
 
 const STEPS = [
   {
+    when: 'Weeks one and two', // placeholder: confirm with the team
     title: 'Connect',
     body: 'Email, shared drives, CRM, accounting, calendars and chat. Read access first; write access only where you want it to act.',
   },
   {
+    when: 'By the end of month one', // placeholder
     title: 'Organise',
     body: 'Documents, decisions and conversations become a structured memory of the business: people, clients, projects, and what was agreed with whom.',
   },
   {
+    when: 'From the first month', // placeholder
     title: 'Ask and act',
     body: 'Anyone on the team asks in plain English, from wherever they already work. It drafts, files and follows up; a person approves anything that matters.',
   },
   {
+    when: 'For as long as you run it', // placeholder
     title: 'Learn',
     body: 'New mail, documents and decisions flow in continuously. The brain you have in a year knows far more than the one you start with.',
   },
@@ -38,7 +42,7 @@ function AIBrainEn() {
       <PageMeta route="/en/ai-brain" />
 
       <Hero
-        eyebrow="Tier 02 · The company brain"
+        eyebrow="The company brain"
         title={<>Your company's own <em>AI brain</em>, one that knows the business and acts on it.</>}
         lead="Every business already has a brain. It's scattered across inboxes, shared drives, spreadsheets and the heads of the three people who never take a holiday. We give it a home: a private AI that reads your systems, learns how the business runs, answers anyone on the team, and does the work as well as the talking."
         actions={{
@@ -99,7 +103,6 @@ function AIBrainEn() {
 
       <Section>
         <SectionHead
-          eyebrow="What teams use it for"
           title="The questions that used to need the one person who knows."
         />
         <RuledPoints
@@ -115,7 +118,6 @@ function AIBrainEn() {
 
       <Section>
         <SectionHead
-          eyebrow="Why ours"
           title="Your brain, built on your own systems."
           lead="A generic assistant rents you somebody else's idea of how a business works. We build one around yours."
         />
@@ -128,8 +130,7 @@ function AIBrainEn() {
           ].map((s, i) => (
             <div key={i} className="bg-paper p-7 md:p-10">
               <Reveal variant="up" delay={i * 90}>
-                <Index n={i + 1} />
-                <h3 className="mb-4 mt-6 font-display text-[24px] font-semibold">{s.title}</h3>
+                <h3 className="mb-4 font-display text-[24px] font-semibold">{s.title}</h3>
                 <p className="font-prose text-[17px] leading-relaxed text-ink-soft">{s.body}</p>
               </Reveal>
             </div>
